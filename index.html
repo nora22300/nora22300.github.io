@@ -352,6 +352,10 @@
   .dock{pointer-events:auto;display:flex;align-items:flex-end;gap:6px;padding:7px 9px;border-radius:20px;
     background:rgba(240,240,236,.55);backdrop-filter:blur(20px) saturate(1.5);-webkit-backdrop-filter:blur(20px) saturate(1.5);
     border:1px solid rgba(255,255,255,.6);box-shadow:0 10px 30px rgba(0,0,0,.15)}
+  /* Zone invisible au-dessus du Dock : la souris reste « dans » le Dock quand elle passe sur une icône agrandie */
+  .dock{position:relative}
+  .dock::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:0}
+  .dock:hover::before{height:40px}
   .dock .sep{width:1px;align-self:stretch;margin:4px 3px;background:rgba(0,0,0,.15)}
   .dapp{--s:1;position:relative;width:48px;height:48px;border:0;padding:0;background:none;cursor:pointer;flex:0 0 auto}
   .dapp .ic{width:100%;height:100%;border-radius:23%;display:grid;place-items:center;overflow:hidden;box-shadow:0 2px 5px rgba(0,0,0,.18);font-size:24px;color:#fff;font-weight:700;
@@ -1138,6 +1142,12 @@ dock.addEventListener('pointermove',e=>{
 });
 addEventListener('resize',()=>{centers=[];});
 dock.addEventListener('pointerleave',()=>apps.forEach(a=>a.style.setProperty('--s',1)));
+/* Clic sur le haut d'une icône agrandie (dans la zone invisible) : on ouvre l'app la plus proche */
+dock.addEventListener('click',e=>{
+  if(e.target!==dock||!centers.length)return;
+  let best=-1,bd=1e9;centers.forEach((c,i)=>{const d=Math.abs(e.clientX-c);if(d<bd){bd=d;best=i;}});
+  if(best>=0&&bd<30)apps[best].click();
+});
 
 /* ---------- Curseur : la tête de Nora ---------- */
 if(matchMedia('(pointer:fine)').matches){
