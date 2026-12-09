@@ -284,6 +284,81 @@
   .sp-blank p{font-size:13px;color:#a7a7a7;max-width:330px;margin:0}
   .sticker{position:absolute;right:28px;top:52px;font-size:40px;transform:rotate(12deg);filter:drop-shadow(0 3px 4px rgba(0,0,0,.15))}
 
+  /* Fenêtre YouTube */
+  .ytw{min-height:100%;background:#fff;color:#0f0f0f;font-family:var(--font)}
+  .ytw-top{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:16px;padding:10px 18px;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid #eee}
+  .ytw-logo{display:flex;align-items:center;gap:5px;font-weight:700;font-size:18px;letter-spacing:-.04em;color:#0f0f0f;text-decoration:none;flex:0 0 auto}
+  .ytw-logo svg{width:30px;height:21px}
+  .ytw-logo sup{font-size:9px;font-weight:500;color:#606060;letter-spacing:0;margin-left:1px}
+  .ytw-search{flex:1;max-width:420px;margin:0 auto;display:flex;align-items:center;border:1px solid #d3d3d3;border-radius:99px;overflow:hidden;background:#fff}
+  .ytw-search input{flex:1;min-width:0;border:0;outline:none;padding:8px 16px;font:inherit;font-size:13.5px;background:none}
+  .ytw-search:focus-within{border-color:#1c62b9;box-shadow:inset 0 1px 2px rgba(0,0,0,.08)}
+  .ytw-search span{flex:0 0 52px;align-self:stretch;display:grid;place-items:center;background:#f8f8f8;border-left:1px solid #d3d3d3;font-size:14px}
+  .ytw-me{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:0 0 30px}
+  .ytw-banner{position:relative;margin:14px 18px 0;height:132px;border-radius:16px;overflow:hidden;display:grid;grid-template-columns:repeat(4,1fr);background:#111}
+  .ytw-banner img{width:100%;height:100%;object-fit:cover;filter:saturate(1.1);transform:scale(1.08);transition:transform 6s ease}
+  .ytw:hover .ytw-banner img{transform:scale(1.16)}
+  .ytw-banner::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(15,15,15,.82) 0%,rgba(15,15,15,.45) 45%,rgba(239,167,182,.35) 100%)}
+  .ytw-banner .bt{position:absolute;left:26px;bottom:18px;z-index:1;color:#fff}
+  .ytw-banner .bt b{display:block;font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;font-size:40px;line-height:1;letter-spacing:-.01em}
+  .ytw-banner .bt small{font-size:12.5px;opacity:.85;letter-spacing:.02em}
+  .ytw-banner .rec{position:absolute;right:18px;top:14px;z-index:1;display:flex;align-items:center;gap:6px;color:#fff;font-size:11px;font-weight:700;letter-spacing:.12em}
+  .ytw-banner .rec i{width:9px;height:9px;border-radius:50%;background:#ff0033;animation:ytrec 1.4s infinite}
+  @keyframes ytrec{50%{opacity:.2}}
+  .ytw-head{display:flex;align-items:center;gap:22px;padding:18px 18px 6px}
+  .ytw-av{width:104px;height:104px;border-radius:50%;object-fit:cover;flex:0 0 104px;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--pink)}
+  .ytw-id h2{margin:0;font-size:30px;font-weight:700;letter-spacing:-.02em}
+  .ytw-meta{font-size:13.5px;color:#606060;margin:4px 0 6px}
+  .ytw-meta b{color:#0f0f0f;font-weight:600}
+  .ytw-desc{font-size:13.5px;color:#606060;margin:0 0 12px;max-width:520px}
+  .ytw-desc b{color:#0f0f0f;font-weight:600}
+  .ytw-desc:has(+.ytw-click){margin-bottom:6px}
+  .ytw-click{color:#0f0f0f;font-style:italic}
+  .ytw-note{flex:0 0 210px;align-self:center;margin-left:auto;background:var(--note);color:#3a3520;font-size:12.5px;line-height:1.45;padding:14px 16px 16px;border-radius:3px;transform:rotate(2deg);box-shadow:0 8px 18px rgba(0,0,0,.12)}
+  .ytw-note b{display:block;font-size:13px;margin-bottom:4px;color:#1f2420}
+  .ytw-btns{display:flex;gap:8px;flex-wrap:wrap}
+  .ytw-sub,.ytw-go{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:9px 16px;font-size:13.5px;font-weight:600;text-decoration:none;transition:background .15s,transform .15s}
+  .ytw-sub{background:#0f0f0f;color:#fff}.ytw-sub:hover{background:#ff0033;transform:translateY(-1px)}
+  .ytw-go{background:#f2f2f2;color:#0f0f0f}.ytw-go:hover{background:#e5e5e5}
+  .ytw-tabs{display:flex;gap:24px;padding:0 18px;border-bottom:1px solid #e5e5e5;margin-top:8px}
+  .ytw-tabs span{padding:12px 0;font-size:14px;font-weight:600;color:#606060}
+  .ytw-tabs span.on{color:#0f0f0f;box-shadow:inset 0 -2px 0 #0f0f0f}
+  .ytw-feat{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;padding:20px 18px 6px;align-items:start}
+  .ytw-player{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
+  .ytw-player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .ytw-player .yt img{width:100%;height:100%;object-fit:cover}
+  .ytw-poster{position:absolute;inset:0;border:0;padding:0;cursor:pointer;background:#000}
+  .ytw-poster img{width:100%;height:100%;object-fit:cover;transition:transform .4s,opacity .2s;opacity:.92}
+  .ytw-poster:hover img{transform:scale(1.03);opacity:1}
+  .ytw-poster .pl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:68px;height:48px;border-radius:14px;background:#ff0033;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:transform .2s}
+  .ytw-poster:hover .pl{transform:translate(-50%,-50%) scale(1.1)}
+  .ytw-poster .pl::after{content:"";border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+  .ytw-info .kick{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#cc0029}
+  .ytw-info h3{margin:6px 0 6px;font-size:21px;line-height:1.25;font-weight:700;letter-spacing:-.01em}
+  .ytw-info p{margin:0 0 14px;font-size:13px;color:#606060}
+  .ytw-h{display:flex;align-items:baseline;justify-content:space-between;padding:18px 18px 10px}
+  .ytw-h b{font-size:17px}.ytw-h small{font-size:12.5px;color:#606060}
+  .ytw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:18px 14px;padding:0 18px 24px}
+  .ytw-card{display:block;align-self:start;border:0;background:none;padding:0;text-align:left;cursor:pointer;font:inherit;color:inherit;animation:phfade .4s both}
+  .ytw-th{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#eee}
+  .ytw-th img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
+  .ytw-card:hover .ytw-th img{transform:scale(1.06)}
+  .ytw-th .now{position:absolute;inset:0;display:none;place-items:center;background:rgba(0,0,0,.55);color:#fff;font-size:12px;font-weight:700;letter-spacing:.06em}
+  .ytw-card.on .ytw-th .now{display:grid}
+  .ytw-card.on .ytw-th{box-shadow:0 0 0 2px #ff0033}
+  .ytw-card b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;font-weight:600;line-height:1.3;margin:9px 0 3px}
+  .ytw-card small{font-size:12.5px;color:#606060}
+  .ytw-none{grid-column:1/-1;font-size:13.5px;color:#606060;padding:10px 0}
+  @media (max-width:700px){
+    .ytw-top{gap:10px;padding:8px 12px}.ytw-logo span,.ytw-me{display:none}
+    .ytw-banner{margin:10px 12px 0;height:96px}.ytw-banner .bt b{font-size:28px}
+    .ytw-head{flex-direction:column;align-items:flex-start;gap:12px;padding:14px 12px 4px}
+    .ytw-note{flex:none;margin-left:0;align-self:stretch;transform:rotate(-1deg)}
+    .ytw-av{width:76px;height:76px;flex-basis:76px}.ytw-id h2{font-size:24px}
+    .ytw-feat{grid-template-columns:1fr;padding:14px 12px 4px}
+    .ytw-tabs,.ytw-h{padding-left:12px;padding-right:12px}.ytw-grid{padding:0 12px 20px}
+  }
+
   /* Fenêtre Compétences : bulles à attraper */
   .skills-win{position:relative;height:100%;display:flex;flex-direction:column;
     background:radial-gradient(circle at 25% 15%,#ffffff 0%,#f4f1eb 55%,#e9e4d9 100%)}
@@ -680,7 +755,8 @@ const LINKS = {
   linkedin:'https://www.linkedin.com/in/nora-sillé/',
   instagram:'https://instagram.com/nora.slle',
   cvImage:'img/cv-nora-sille.png',
-  cvPdf:'img/cv-nora-sille.pdf'
+  cvPdf:'img/cv-nora-sille.pdf',
+  youtube:'https://www.youtube.com/@Nora.sille56300'
 };
 
 /* Position des icônes sur le bureau (en % de l'écran) */
@@ -754,6 +830,20 @@ const PHOTOS_DOCK_SVG='<svg viewBox="0 0 48 48" style="width:100%;height:100%"><
 const MUSIC = [
   'https://open.spotify.com/playlist/5lzvUPknlO9ZEnS4kqQZ2y'
 ];
+/* Ma chaîne YouTube : ajoute une ligne ici quand tu publies une nouvelle vidéo
+   (id = les 11 caractères après « v= » dans le lien de la vidéo) */
+const YT = {
+  handle:'@Nora.sille56300',
+  subs:'772 abonnés',
+  avatar:'img/yt-avatar.jpg',
+  videos:[
+    {id:'FNNqoJbV9Z8', title:'Notre voyage scolaire en Allemagne ( à Cologne ) !!', date:'2025-04-02'},
+    {id:'y8UavXfiiKA', title:'Une journée à l’oceanarium de Valence en Espagne', date:'2025-03-31'},
+    {id:'L24HWh5TFn4', title:'Notre voyage en Suède ! 🇸🇪', date:'2025-03-31'},
+    {id:'JLn02bHvRoA', title:'Questembert and around !', date:'2025-03-31'}
+  ]
+};
+const YOUTUBE_DOCK_SVG='<svg viewBox="0 0 48 48" style="width:100%;height:100%"><rect width="48" height="48" fill="#fff"/><rect x="7" y="12" width="34" height="24" rx="7" fill="#ff0033"/><path d="M21 18.5v11l9.5-5.5z" fill="#fff"/></svg>';
 const SPOTIFY_DOCK_SVG='<svg viewBox="0 0 48 48" style="width:100%;height:100%"><rect width="48" height="48" fill="#fff"/><circle cx="24" cy="24" r="17" fill="#1ed760"/><path d="M14.5 19.2c6.4-2 13.6-1.4 19 1.8M15.8 24.4c5.4-1.6 11.3-1 15.8 1.6M17 29.4c4.3-1.2 8.7-.8 12.3 1.2" fill="none" stroke="#000" stroke-width="2.6" stroke-linecap="round"/></svg>';
 const NOTES_DOCK_SVG='<svg viewBox="0 0 48 48" style="width:100%;height:100%"><rect width="48" height="48" fill="#fff"/><rect width="48" height="13" fill="#fcd34d"/><rect y="11" width="48" height="2" fill="#f5b800"/><path d="M6 17.5h36" stroke="#c9c9cc" stroke-width="1" stroke-dasharray="1.5 2"/><path d="M6 25h36M6 32h36M6 39h36" stroke="#dcdce0" stroke-width="1.3"/></svg>';
 const SKILLS_DOCK_SVG='<svg viewBox="0 0 48 48" style="width:82%;height:82%"><rect x="7" y="8" width="34" height="7" rx="3.5" fill="#d9d9de"/><circle cx="11.5" cy="11.5" r="1.8" fill="none" stroke="#8e8e93" stroke-width="1.2"/><rect x="7" y="19" width="9.5" height="9.5" rx="2.6" fill="#4a8af4"/><rect x="19.25" y="19" width="9.5" height="9.5" rx="2.6" fill="#f2994a"/><rect x="31.5" y="19" width="9.5" height="9.5" rx="2.6" fill="#eb5757"/><rect x="7" y="31" width="9.5" height="9.5" rx="2.6" fill="#27ae60"/><rect x="19.25" y="31" width="9.5" height="9.5" rx="2.6" fill="#9b51e0"/><rect x="31.5" y="31" width="9.5" height="9.5" rx="2.6" fill="#f2c94c"/></svg>';
@@ -1011,6 +1101,49 @@ function build(id){
       paintList();play();
     }};
   }
+  if(id==='youtube'){
+    const V=YT.videos,thumb=(v,q)=>'https://i.ytimg.com/vi/'+v.id+'/'+(q||'hqdefault')+'.jpg';
+    const ago=d=>{const days=Math.max(0,Math.round((Date.now()-new Date(d))/864e5));
+      if(days<1)return 'aujourd’hui';if(days<30)return 'il y a '+days+' jour'+(days>1?'s':'');
+      const m=Math.round(days/30.4);if(m<12)return 'il y a '+m+' mois';const y=Math.floor(days/365);return 'il y a '+y+' an'+(y>1?'s':'');};
+    const logo='<svg viewBox="0 0 30 21"><rect width="30" height="21" rx="6" fill="#ff0033"/><path d="M12 6v9l8-4.5z" fill="#fff"/></svg>';
+    return {title:'YouTube — Nora Sillé',w:980,h:660,
+    html:'<div class="ytw"><div class="ytw-top"><a class="ytw-logo" href="'+LINKS.youtube+'" target="_blank" rel="noopener">'+logo+'<span>YouTube<sup>FR</sup></span></a>'+
+      '<label class="ytw-search"><input type="search" placeholder="Rechercher sur la chaîne" aria-label="Rechercher une vidéo de la chaîne"><span>🔍</span></label><img class="ytw-me" src="'+YT.avatar+'" alt=""></div>'+
+      '<div class="ytw-banner">'+V.slice(0,4).map(v=>'<img src="'+thumb(v)+'" alt="">').join('')+
+        '<div class="bt"><b>carnet de voyage, en vidéo.</b><small>Cologne · Valence · Suède · Bretagne</small></div><div class="rec"><i></i>REC</div></div>'+
+      '<div class="ytw-head"><img class="ytw-av" src="'+YT.avatar+'" alt="Photo de profil de Nora Sillé"><div class="ytw-id"><h2>Nora Sillé</h2>'+
+        '<div class="ytw-meta"><b>'+esc(YT.handle)+'</b> · '+esc(YT.subs)+' · '+V.length+' vidéo'+(V.length>1?'s':'')+'</div>'+
+        '<p class="ytw-desc">Toutes ces vidéos, je les ai <b>tournées et montées moi-même</b>. Elles m’ont été demandées par mes profs au lycée, lors de nos voyages scolaires et de notre échange avec des étudiants suédois.</p><p class="ytw-desc ytw-click">✨ C’est avec ces premières vidéos que j’ai eu le déclic : c’est là que j’ai su que je voulais travailler dans <b>la communication et l’audiovisuel</b>.</p>'+
+        '<div class="ytw-btns"><a class="ytw-sub" href="'+LINKS.youtube+'?sub_confirmation=1" target="_blank" rel="noopener">S’abonner</a><a class="ytw-go" href="'+LINKS.youtube+'" target="_blank" rel="noopener">Voir la chaîne ↗</a></div></div>'+
+        '<aside class="ytw-note"><b>📱 Petit making-of</b>Tout a été filmé à l’iPhone, d’où la qualité&nbsp;! À l’époque, je n’avais pas encore ma DJI Osmo Pocket 3.</aside></div>'+
+      '<div class="ytw-tabs"><span class="on">Vidéos</span></div>'+
+      '<div class="ytw-feat"><div class="ytw-player"></div><div class="ytw-info"></div></div>'+
+      '<div class="ytw-h"><b>Toutes les vidéos</b><small></small></div><div class="ytw-grid"></div></div>',
+    init(w){
+      const player=$('.ytw-player',w),info=$('.ytw-info',w),grid=$('.ytw-grid',w),count=$('.ytw-h small',w),q=$('.ytw-search input',w);
+      let cur=0;
+      const local=location.protocol==='file:';
+      const feat=play=>{const v=V[cur];
+        if(play&&!local)player.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+v.id+'?autoplay=1&rel=0" title="'+esc(v.title)+'" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+        else if(play&&local)window.open('https://www.youtube.com/watch?v='+v.id,'_blank','noopener');
+        else player.innerHTML='<button class="ytw-poster" aria-label="Lire « '+esc(v.title)+' »"><img src="'+thumb(v,'maxresdefault')+'" onerror="this.onerror=null;this.src=\''+thumb(v)+'\'" alt=""><span class="pl"></span></button>';
+        info.innerHTML='<span class="kick">● '+(cur===0?'Dernière vidéo':'À la une')+'</span><h3>'+esc(v.title)+'</h3><p>Publiée '+ago(v.date)+'</p>'+
+          '<a class="ytw-go" href="https://www.youtube.com/watch?v='+v.id+'" target="_blank" rel="noopener">Regarder sur YouTube ↗</a>';
+      };
+      const paint=()=>{const t=q.value.trim().toLowerCase();
+        const list=V.map((v,i)=>[v,i]).filter(([v])=>!t||v.title.toLowerCase().includes(t));
+        count.textContent=list.length+' / '+V.length;
+        grid.innerHTML=list.length?list.map(([v,i],k)=>'<button class="ytw-card'+(i===cur?' on':'')+'" data-i="'+i+'" style="animation-delay:'+(k*60)+'ms"><div class="ytw-th"><img src="'+thumb(v)+'" alt="" loading="lazy"><span class="now">▶ EN LECTURE</span></div><b>'+esc(v.title)+'</b><small>'+ago(v.date)+'</small></button>').join('')
+          :'<p class="ytw-none">Aucune vidéo ne correspond à « '+esc(q.value)+' ».</p>';
+      };
+      player.addEventListener('click',e=>{if(e.target.closest('.ytw-poster'))feat(true);});
+      grid.addEventListener('click',e=>{const c=e.target.closest('.ytw-card');if(!c)return;cur=+c.dataset.i;paint();feat(true);
+        $('.wbody',w).scrollTo({top:$('.ytw-feat',w).offsetTop-60,behavior:'smooth'});});
+      q.addEventListener('input',paint);
+      feat(false);paint();
+    }};
+  }
   if(id==='skills')return {title:'Compétences',w:740,h:540,
     html:'<div class="skills-win"><div class="skills-head"><h2>Mes outils</h2><span class="count"></span></div>'+
       '<div class="skills-hint">Attrape une bulle pour découvrir à quoi me sert chaque logiciel. Attention, elles sont un peu timides…</div>'+
@@ -1127,7 +1260,7 @@ function build(id){
     '</div></div>'};
   if(id==='contact')return {title:'Contact',w:620,h:370,html:
     '<div class="contact"><div class="txt"><h2>On travaille ensemble ?</h2><p class="sub">Une idée, un projet, un stage du 4 avril au 18 juin 2027 ?<br>Parlons-en.</p>'+
-    '<div class="links"><a href="'+LINKS.phone+'">'+esc(LINKS.phoneText)+'</a><a href="'+LINKS.mail+'">'+esc(LINKS.mailText)+'</a><a href="'+LINKS.linkedin+'" target="_blank" rel="noopener">LinkedIn</a><a href="'+LINKS.instagram+'" target="_blank" rel="noopener">Instagram</a></div></div>'+
+    '<div class="links"><a href="'+LINKS.phone+'">'+esc(LINKS.phoneText)+'</a><a href="'+LINKS.mail+'">'+esc(LINKS.mailText)+'</a><a href="'+LINKS.linkedin+'" target="_blank" rel="noopener">LinkedIn</a><a href="'+LINKS.instagram+'" target="_blank" rel="noopener">Instagram</a><a href="'+LINKS.youtube+'" target="_blank" rel="noopener">YouTube</a></div></div>'+
     '<div class="pic"><img src="img/contact.jpg" alt="Nora Sillé"></div></div>'};
   if(id==='cv')return {title:'CV_NoraSillé.pdf',w:720,h:700,html:
     '<div class="viewer"><div class="row"><a class="btn" href="'+encodeURI(LINKS.cvPdf)+'" target="_blank" rel="noopener">Ouvrir le PDF ↗</a><a class="btn" href="'+encodeURI(LINKS.cvImage)+'" download>Télécharger ↓</a></div>'+
@@ -1202,6 +1335,7 @@ const DOCK=[
   {id:'phone',label:'Téléphone',bg:'linear-gradient(#6df08a,#1fb84a)',ic:PHONE_SVG},
   {id:'cv',label:'CV',bg:'linear-gradient(#ffffff,#e6e6e2)',ic:'<svg viewBox="0 0 24 24" fill="none" stroke="#e5484d" stroke-width="2"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h7M9 17h5"/></svg>'},
   {href:LINKS.linkedin,label:'LinkedIn',bg:'#0a66c2',ic:'<span style="font-family:Arial;font-size:.9em">in</span>'},
+  {id:'youtube',label:'YouTube',bg:'#fff',ic:YOUTUBE_DOCK_SVG},
   {href:LINKS.instagram,label:'Instagram',bg:'radial-gradient(circle at 30% 110%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285aeb 90%)',ic:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff"/></svg>'},
   {sep:true},
   {id:'trash',label:'Corbeille',bg:'rgba(255,255,255,.5)',ic:GLYPH.trash.replace('class="glyph trash"','style="width:70%;height:80%"')}
