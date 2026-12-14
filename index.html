@@ -23,8 +23,8 @@
     --green:#244f3d;
     --pink:#efa7b6;
     --note:#fbec8f;
-    --folder:#7cc0ef;
-    --folder-dark:#58a6dd;
+    --folder:#f6b3c6;
+    --folder-dark:#e88aa6;
     --win:#fbfbfa;
     --shadow:0 24px 60px rgba(20,24,20,.22),0 2px 8px rgba(20,24,20,.08);
     --font:"Inter",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
@@ -42,6 +42,15 @@
     background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
     background-size:28px 28px;background-position:-1px -1px}
 
+  /* ---------- Noël ---------- */
+  .snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+  .garland{position:fixed;left:0;right:0;top:30px;height:34px;pointer-events:none;z-index:4999;overflow:visible}
+  .garland svg{display:block;width:100%;height:100%;overflow:visible}
+  .garland .bulb{animation:twinkle 2.4s ease-in-out infinite}
+  @keyframes twinkle{0%,100%{opacity:1}50%{opacity:.35}}
+  .snowcap{filter:drop-shadow(0 1px 0 rgba(160,170,190,.45))}
+  .note .holly{position:absolute;right:-10px;top:-14px;font-size:26px;transform:rotate(14deg);pointer-events:none}
+
   /* ---------- Barre de menus ---------- */
   .menubar{position:fixed;top:0;left:0;right:0;height:30px;z-index:5000;display:flex;align-items:center;justify-content:space-between;
     padding:0 14px;font-size:13px;background:rgba(250,250,247,.72);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border-bottom:1px solid rgba(0,0,0,.05)}
@@ -51,7 +60,8 @@
   .menubar button.menu{background:none;border:0;padding:3px 6px;margin:0 -6px;border-radius:5px;cursor:pointer}
   .menubar button.menu:hover{background:rgba(0,0,0,.07)}
   .menubar svg{width:16px;height:16px;display:block}
-  .menubar .clock{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .menubar .clock{font-variant-numeric:tabular-nums;white-space:nowrap;cursor:pointer;padding:3px 6px;margin:0 -6px;border-radius:5px}
+  .menubar .clock:hover{background:rgba(0,0,0,.07)}
 
   /* ---------- Titre central ---------- */
   .hello{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;white-space:nowrap}
@@ -359,6 +369,64 @@
     .ytw-tabs,.ytw-h{padding-left:12px;padding-right:12px}.ytw-grid{padding:0 12px 20px}
   }
 
+  /* Fenêtre Calendrier */
+  .cal{display:grid;grid-template-columns:250px 1fr;height:100%;background:#fff;color:#1d1d1f}
+  .cal-side{background:#f5f4f1;border-right:1px solid #e6e4df;padding:18px 16px;display:flex;flex-direction:column;gap:14px;overflow:auto}
+  .cal-count{background:#fff;border-radius:14px;padding:16px;box-shadow:0 1px 3px rgba(0,0,0,.06);text-align:center}
+  .cal-count small{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#e5484d}
+  .cal-count b{display:block;font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:64px;line-height:1;margin:6px 0 2px;letter-spacing:-.02em}
+  .cal-count span{font-size:12.5px;color:#6c716c}
+  .cal-bar{height:6px;border-radius:99px;background:#eceae5;overflow:hidden;margin-top:12px}
+  .cal-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),#e5484d);border-radius:99px}
+  .cal-facts{display:flex;flex-direction:column;gap:2px;font-size:12.5px}
+  .cal-facts div{display:flex;justify-content:space-between;gap:8px;padding:7px 2px;border-bottom:1px solid #e6e4df}
+  .cal-facts div:last-child{border:0}
+  .cal-facts em{font-style:normal;color:#6c716c}
+  .cal-legend{display:flex;flex-direction:column;gap:6px;font-size:12px;color:#4a4d4a}
+  .cal-legend span{display:flex;align-items:center;gap:8px}
+  .cal-legend i{width:10px;height:10px;border-radius:3px;flex:0 0 10px}
+  .cal-cta{margin-top:auto;border:0;border-radius:10px;padding:10px 12px;background:#1f2420;color:#fff;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+  .cal-cta:hover{background:#e5484d}
+  .cal-main{display:flex;flex-direction:column;min-width:0;min-height:0}
+  .cal-top{display:flex;align-items:center;gap:10px;padding:14px 18px 10px}
+  .cal-top h2{margin:0;font-size:26px;font-weight:700;letter-spacing:-.02em;flex:1}
+  .cal-top h2 span{font-weight:400;color:#6c716c}
+  .cal-nav{display:flex;align-items:center;border:1px solid #dcdad5;border-radius:8px;overflow:hidden}
+  .cal-nav button{border:0;background:#fff;font:inherit;font-size:13px;padding:5px 10px;cursor:pointer;color:#1d1d1f}
+  .cal-nav button:hover{background:#f2f1ee}
+  .cal-nav button+button{border-left:1px solid #dcdad5}
+  .cal-jump{border:0;background:#fdecef;color:#c4314b;border-radius:8px;padding:6px 11px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
+  .cal-jump:hover{background:#fadbe1}
+  .cal-dow{display:grid;grid-template-columns:repeat(7,1fr);padding:0 18px;font-size:11.5px;font-weight:600;color:#8a8d8a;text-transform:uppercase;letter-spacing:.04em}
+  .cal-dow span{padding:6px 8px;text-align:right}
+  .cal-grid{flex:1;display:grid;grid-template-columns:repeat(7,1fr);grid-auto-rows:1fr;margin:0 18px 16px;border-top:1px solid #ecebe7;border-left:1px solid #ecebe7;min-height:0;animation:phfade .25s}
+  .cal-d{position:relative;border-right:1px solid #ecebe7;border-bottom:1px solid #ecebe7;padding:4px 6px;min-height:64px}
+  .cal-d.out{background:#fafaf8}.cal-d.out .n{color:#c4c4c0}
+  .cal-d.we{background:#fbfaf7}
+  .cal-d .n{display:block;text-align:right;font-size:13px;font-weight:500;font-variant-numeric:tabular-nums}
+  .cal-d.today .n{margin-left:auto;width:24px;height:24px;line-height:24px;text-align:center;border-radius:50%;background:#e5484d;color:#fff;font-weight:700}
+  .cal-d.stage::before{content:"";position:absolute;left:0;right:0;top:32px;height:20px;background:rgba(239,167,182,.45)}
+  .cal-d.stage.s0::before{left:6px;border-radius:6px 0 0 6px}
+  .cal-d.stage.s1::before{right:6px;border-radius:0 6px 6px 0}
+  .cal-d.stage.s0.s1::before{border-radius:6px}
+  .cal-d .ev{position:absolute;left:12px;top:34px;z-index:1;font-size:11px;font-weight:600;color:#9b2c42;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cal-d .pin{position:absolute;left:6px;right:6px;bottom:5px;z-index:1;font-size:10.5px;font-weight:600;padding:2px 6px;border-radius:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#1f2420;color:#fff}
+  .cal-d .pin.end{background:#e5484d}
+  @media (max-width:700px){
+    .cal{grid-template-columns:1fr;grid-template-rows:auto 1fr;height:auto;min-height:100%}
+    .cal-side{border-right:0;border-bottom:1px solid #e6e4df;padding:12px}
+    .cal-count{display:flex;align-items:center;gap:12px;text-align:left;padding:12px 14px}
+    .cal-count b{font-size:44px;margin:0}.cal-count .cal-bar{display:none}
+    .cal-facts,.cal-legend,.cal-cta{display:none}
+    .cal-top{padding:12px 10px 8px;flex-wrap:wrap}.cal-top h2{font-size:21px}
+    .cal-dow{padding:0 10px}.cal-dow span{text-align:center;padding:4px 0}
+    .cal-grid{margin:0 10px 12px}
+    .cal-d{min-height:54px;padding:3px}.cal-d .n{text-align:center;font-size:12px}
+    .cal-d.today .n{margin:0 auto}
+    .cal-d .ev{display:none}.cal-d.stage::before{top:30px;height:8px}
+    .cal-d .pin{font-size:0;height:6px;padding:0;left:30%;right:30%;bottom:6px}
+  }
+
   /* Fenêtre Compétences : bulles à attraper */
   .skills-win{position:relative;height:100%;display:flex;flex-direction:column;
     background:radial-gradient(circle at 25% 15%,#ffffff 0%,#f4f1eb 55%,#e9e4d9 100%)}
@@ -531,6 +599,8 @@
 </head>
 <body>
 <div class="desktop" id="desktop">
+  <canvas class="snow" id="snow" aria-hidden="true"></canvas>
+  <div class="garland" id="garland" aria-hidden="true"></div>
 
   <!-- Barre de menus -->
   <header class="menubar">
@@ -554,6 +624,7 @@
 
   <!-- Post-it -->
   <aside class="note" id="note">
+    <span class="holly" aria-hidden="true">🎄</span>
     <h2>À faire :</h2>
     <ul>
       <li>Décrocher mon stage en communication</li>
@@ -761,17 +832,19 @@ const LINKS = {
 
 /* Position des icônes sur le bureau (en % de l'écran) */
 const ICONS = [
-  {id:'awf',      label:'Projet 01 (À l’West Fest)', kind:'folder', x:84, y:14},
-  {id:'artfact',  label:'Projet 02 (Art&fact)',      kind:'folder', x:76, y:30},
-  {id:'bref',     label:'Projet 03 (Bref)',          kind:'folder', x:85, y:45},
-  {id:'cavan',    label:'Projet 04 (Cavan)',         kind:'folder', x:64, y:66},
-  {id:'novacook', label:'Projet 05 (NovaCook)',      kind:'folder', x:28, y:72},
-  {id:'trema',    label:'Projet 06 (Tréma) · en cours', kind:'folder', x:46, y:69},
-  {id:'rochejagu',label:'Projet 07 (Roche-Jagu)',     kind:'folder', x:74, y:53},
-  {id:'depliant', label:'Projet 08 (Dépliant MMI)',   kind:'folder', x:10, y:76},
-  {id:'about',    label:'À propos',                  kind:'folder', x:16, y:58},
-  {id:'cv',       label:'CV_NoraSillé.pdf',          kind:'file',   x:8,  y:44},
-  {id:'trash',    label:'Ne pas ouvrir',             kind:'trash',  x:90, y:64}
+  /* Projets rangés dans l'ordre : 01 → 04 puis 05 → 08, en deux colonnes à droite */
+  {id:'awf',      label:'Projet 01 (À l’West Fest)', kind:'folder', x:72, y:10},
+  {id:'artfact',  label:'Projet 02 (Art&fact)',      kind:'folder', x:72, y:27},
+  {id:'bref',     label:'Projet 03 (Bref)',          kind:'folder', x:72, y:44},
+  {id:'cavan',    label:'Projet 04 (Cavan)',         kind:'folder', x:72, y:61},
+  {id:'novacook', label:'Projet 05 (NovaCook)',      kind:'folder', x:87, y:10},
+  {id:'trema',    label:'Projet 06 (Tréma) · en cours', kind:'folder', x:87, y:27},
+  {id:'rochejagu',label:'Projet 07 (Roche-Jagu)',     kind:'folder', x:87, y:44},
+  {id:'depliant', label:'Projet 08 (Dépliant MMI)',   kind:'folder', x:87, y:61},
+  /* À gauche, sous le post-it */
+  {id:'cv',       label:'CV_NoraSillé.pdf',          kind:'file',   x:4,  y:46},
+  {id:'about',    label:'À propos',                  kind:'folder', x:4,  y:62},
+  {id:'trash',    label:'Ne pas ouvrir',             kind:'trash',  x:17, y:62}
 ];
 
 /* ========================================================= */
@@ -844,6 +917,14 @@ const YT = {
   ]
 };
 const YOUTUBE_DOCK_SVG='<svg viewBox="0 0 48 48" style="width:100%;height:100%"><rect width="48" height="48" fill="#fff"/><rect x="7" y="12" width="34" height="24" rx="7" fill="#ff0033"/><path d="M21 18.5v11l9.5-5.5z" fill="#fff"/></svg>';
+/* Calendrier : dates du stage recherché (mois de 0 à 11 : 3 = avril, 5 = juin) */
+const STAGE = {start:new Date(2027,3,4), end:new Date(2027,5,18), label:'Stage en communication'};
+function calendarDockSVG(){
+  const d=new Date(),wd=d.toLocaleDateString('fr-FR',{weekday:'short'});
+  return '<svg viewBox="0 0 48 48" style="width:100%;height:100%"><rect width="48" height="48" fill="#fff"/>'+
+    '<text x="24" y="15" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="600" fill="#e5484d">'+wd.charAt(0).toUpperCase()+wd.slice(1)+'</text>'+
+    '<text x="24" y="40" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="26" font-weight="400" fill="#1d1d1f">'+d.getDate()+'</text></svg>';
+}
 const SPOTIFY_DOCK_SVG='<svg viewBox="0 0 48 48" style="width:100%;height:100%"><rect width="48" height="48" fill="#fff"/><circle cx="24" cy="24" r="17" fill="#1ed760"/><path d="M14.5 19.2c6.4-2 13.6-1.4 19 1.8M15.8 24.4c5.4-1.6 11.3-1 15.8 1.6M17 29.4c4.3-1.2 8.7-.8 12.3 1.2" fill="none" stroke="#000" stroke-width="2.6" stroke-linecap="round"/></svg>';
 const NOTES_DOCK_SVG='<svg viewBox="0 0 48 48" style="width:100%;height:100%"><rect width="48" height="48" fill="#fff"/><rect width="48" height="13" fill="#fcd34d"/><rect y="11" width="48" height="2" fill="#f5b800"/><path d="M6 17.5h36" stroke="#c9c9cc" stroke-width="1" stroke-dasharray="1.5 2"/><path d="M6 25h36M6 32h36M6 39h36" stroke="#dcdce0" stroke-width="1.3"/></svg>';
 const SKILLS_DOCK_SVG='<svg viewBox="0 0 48 48" style="width:82%;height:82%"><rect x="7" y="8" width="34" height="7" rx="3.5" fill="#d9d9de"/><circle cx="11.5" cy="11.5" r="1.8" fill="none" stroke="#8e8e93" stroke-width="1.2"/><rect x="7" y="19" width="9.5" height="9.5" rx="2.6" fill="#4a8af4"/><rect x="19.25" y="19" width="9.5" height="9.5" rx="2.6" fill="#f2994a"/><rect x="31.5" y="19" width="9.5" height="9.5" rx="2.6" fill="#eb5757"/><rect x="7" y="31" width="9.5" height="9.5" rx="2.6" fill="#27ae60"/><rect x="19.25" y="31" width="9.5" height="9.5" rx="2.6" fill="#9b51e0"/><rect x="31.5" y="31" width="9.5" height="9.5" rx="2.6" fill="#f2c94c"/></svg>';
@@ -852,7 +933,7 @@ const PLANS_DOCK_SVG='<svg viewBox="0 0 48 48" style="width:100%;height:100%"><r
 const BZH={"p":{"22":"M719 136L718 140L725 147L734 148L737 150L737 152L735 153L737 158L746 148L750 154L750 156L753 157L753 160L749 164L751 163L750 166L752 166L750 168L751 172L747 175L751 172L751 168L754 168L755 163L759 165L758 164L758 160L762 154L765 157L764 159L766 160L768 167L767 170L765 170L765 172L768 178L764 180L763 182L765 185L764 187L759 190L758 193L758 196L762 200L760 206L763 208L761 209L761 212L760 213L759 217L760 220L763 220L763 224L755 226L758 235L757 236L757 238L754 239L757 243L755 243L753 240L749 241L746 243L747 247L744 248L736 244L735 241L729 243L730 246L729 248L722 249L721 251L722 252L725 252L722 255L723 257L719 254L712 254L705 258L703 266L705 271L695 271L697 273L696 284L695 287L690 290L693 294L685 292L682 294L681 298L673 298L673 302L670 303L669 300L667 300L665 305L661 300L661 295L651 284L644 284L643 287L639 289L637 286L635 286L635 290L625 289L629 298L625 306L620 310L621 311L620 316L621 317L617 320L614 319L611 324L603 332L599 331L599 329L596 332L596 328L593 327L594 324L592 322L598 310L596 307L597 307L596 304L597 303L595 299L592 298L586 303L585 305L574 304L572 310L569 314L567 305L567 302L561 293L551 295L544 291L542 287L531 285L517 288L518 285L515 284L514 280L513 277L514 276L511 276L509 273L501 273L499 271L496 274L492 272L487 275L486 280L487 283L485 287L482 289L481 286L477 289L473 287L468 290L468 295L462 291L455 295L452 295L450 291L447 290L444 292L442 292L443 288L438 285L437 287L431 287L427 291L425 290L421 294L416 289L420 284L416 280L413 283L409 283L407 280L396 282L388 281L387 278L391 277L398 278L397 274L393 273L389 265L390 263L389 260L393 260L394 256L396 257L396 250L398 247L390 243L398 234L396 232L393 236L391 235L390 225L388 224L389 221L390 213L387 214L378 210L379 208L379 199L391 190L390 188L387 188L383 184L381 184L379 179L378 180L379 177L378 173L393 159L385 152L380 152L383 146L382 143L373 142L370 138L370 134L368 134L367 132L364 119L371 113L371 110L374 108L376 109L377 113L384 113L386 111L386 108L383 106L384 104L383 97L387 92L390 94L391 87L387 82L383 83L384 82L383 76L387 69L390 72L394 68L394 65L391 65L393 63L393 60L398 62L396 58L401 55L400 59L405 60L404 58L407 56L411 63L419 62L416 67L416 69L426 68L428 67L428 63L436 62L443 56L450 58L454 54L456 57L458 52L466 45L470 52L467 57L471 57L470 64L463 73L464 72L467 74L466 70L471 63L471 60L475 54L477 54L479 50L483 50L487 47L495 45L500 41L494 46L498 46L500 49L496 48L498 52L495 58L501 58L498 60L497 65L495 67L494 74L489 78L489 82L495 79L493 75L495 75L497 67L501 62L505 61L505 63L515 62L513 65L517 67L516 69L507 74L515 75L511 76L514 80L525 82L528 78L529 81L534 84L531 88L532 90L529 94L530 96L533 96L535 101L542 103L544 106L544 111L550 112L555 118L557 118L558 129L560 134L558 138L568 143L569 147L571 149L583 153L581 156L582 158L581 161L584 160L582 163L590 175L592 175L590 172L592 169L590 161L593 160L597 163L602 163L602 159L614 148L616 143L620 140L620 138L624 139L629 137L638 130L640 125L636 124L635 122L647 119L650 122L651 126L653 125L651 123L656 123L658 119L664 118L671 113L674 107L676 110L675 113L682 115L676 122L675 126L670 131L673 131L674 134L684 124L690 122L691 122L689 126L692 129L691 132L695 134L696 139L698 140L698 147L703 140L702 134L705 135L704 143L706 146L711 141L708 139L713 131L719 136Z","29":"M366 117L364 120L367 132L368 134L370 134L370 139L373 142L382 143L383 146L380 152L384 154L386 152L393 159L378 173L379 177L378 180L379 179L381 184L383 184L387 188L390 188L391 190L379 199L379 208L378 210L387 214L390 213L389 221L388 224L390 225L391 235L393 236L396 232L398 234L390 243L398 247L396 250L396 257L394 256L393 260L389 260L390 263L389 265L393 273L397 274L398 278L393 277L387 278L387 280L373 285L367 290L358 291L357 294L353 295L354 297L351 299L352 302L348 305L350 308L349 310L357 311L355 314L357 320L354 321L362 324L363 331L365 331L365 337L368 341L370 349L375 350L380 347L383 349L389 346L392 348L395 347L398 352L404 352L407 360L410 362L411 357L415 358L422 352L425 357L427 358L425 363L428 369L427 372L423 372L424 376L421 376L424 377L424 390L426 390L420 389L414 391L414 396L412 400L408 400L406 404L400 401L397 399L398 395L393 393L393 391L392 392L396 397L393 399L393 405L397 409L397 413L395 415L395 422L393 425L379 423L377 422L378 420L375 423L369 421L368 419L369 416L367 419L361 420L351 413L351 411L355 408L356 409L357 406L363 404L368 405L370 403L367 405L363 403L358 405L357 405L357 402L355 407L349 411L347 408L344 396L345 398L343 400L346 403L344 407L347 409L347 413L333 417L329 413L324 413L320 416L322 413L321 411L310 400L311 396L312 398L313 396L311 395L315 392L311 395L308 395L306 393L309 393L310 391L309 391L307 388L303 388L303 384L299 381L299 378L298 380L294 380L293 375L292 380L289 379L292 382L290 384L293 394L278 397L274 393L267 391L277 395L270 390L271 389L269 389L269 386L268 387L269 390L265 391L264 388L260 386L262 383L259 381L260 380L255 378L254 375L255 369L261 367L262 363L269 365L266 364L269 361L268 360L265 363L262 363L262 361L265 360L265 355L261 351L260 349L260 352L264 354L261 355L262 359L259 360L261 360L262 365L255 369L253 374L254 379L249 379L247 375L248 380L253 380L253 382L255 379L257 381L261 388L261 391L255 392L250 395L248 399L249 394L248 387L246 385L242 386L243 389L242 392L238 390L244 395L243 396L246 399L245 400L251 401L249 407L247 408L245 412L243 414L240 412L238 408L239 413L237 415L224 415L225 412L222 415L217 412L201 413L202 409L200 405L206 402L207 400L206 399L208 398L204 382L199 371L190 356L184 350L164 340L165 332L175 330L163 330L165 332L164 338L158 344L151 341L150 338L144 337L142 333L138 336L127 335L117 330L125 328L123 321L133 323L134 319L144 320L148 317L151 318L154 315L161 317L164 313L175 314L180 309L188 310L192 307L204 306L209 309L211 315L210 310L212 309L213 312L217 313L221 308L223 303L222 300L226 298L225 291L219 289L219 286L220 286L220 283L218 276L215 274L203 273L200 268L190 265L186 266L188 265L181 261L172 264L172 266L174 268L170 271L168 277L163 281L163 286L159 285L159 283L161 281L160 272L158 264L156 264L162 261L162 258L159 255L153 257L146 254L144 257L146 250L143 247L147 247L149 245L152 249L156 247L157 245L156 239L153 234L160 227L165 226L162 232L161 237L159 239L160 242L164 243L163 244L164 246L167 244L166 242L171 237L173 237L168 242L172 247L181 242L191 243L191 245L193 249L199 249L217 241L225 242L226 243L226 246L222 244L221 249L229 253L226 255L229 254L231 258L237 255L239 260L239 259L250 259L256 262L261 260L260 269L262 259L265 256L256 261L252 259L240 258L238 254L232 256L230 252L223 248L234 243L235 245L244 242L233 241L232 238L235 236L231 237L230 241L228 238L228 237L223 236L230 231L220 237L216 235L211 236L214 233L213 231L218 230L214 229L222 226L223 225L220 223L227 221L218 221L217 223L218 225L211 227L211 225L214 219L208 226L206 225L208 222L203 225L203 228L200 232L192 232L194 228L197 226L196 226L186 231L182 231L186 226L185 223L187 220L194 213L216 200L225 191L215 199L209 201L208 204L204 203L195 210L188 207L187 212L183 212L183 210L178 213L176 212L165 221L160 219L156 224L147 227L143 228L131 221L126 223L127 227L124 230L110 230L110 224L108 220L115 220L114 219L116 218L107 219L107 218L111 218L112 214L109 210L109 204L107 204L105 201L109 191L107 190L112 183L113 184L115 182L122 180L113 182L109 176L109 170L111 168L109 166L113 165L112 161L113 162L113 160L115 162L114 157L121 151L126 154L127 153L125 152L126 149L125 148L129 147L131 149L133 146L139 147L143 145L150 147L152 153L154 152L153 151L159 151L171 156L166 152L153 150L151 146L147 145L149 143L148 138L150 135L153 137L151 140L162 138L167 140L167 143L172 142L174 146L177 147L173 141L168 141L166 139L159 136L160 134L157 134L157 129L163 129L161 126L162 125L165 127L169 126L171 127L170 128L170 129L172 130L180 128L186 123L188 125L188 123L196 125L188 121L187 119L196 118L207 111L212 111L212 114L216 112L220 116L218 119L214 121L217 122L215 124L219 126L220 125L218 124L223 123L224 120L236 118L234 120L242 119L236 118L243 109L258 104L265 105L266 107L269 105L274 113L272 109L276 107L274 107L274 103L278 102L279 98L284 99L286 94L287 99L289 98L290 94L293 95L294 94L295 96L293 103L295 106L294 112L299 112L298 114L299 116L297 121L299 124L297 132L299 131L302 138L301 134L301 132L299 129L299 120L303 118L305 111L312 113L309 117L311 121L319 126L320 134L318 136L321 135L320 132L323 128L330 128L323 127L319 113L321 112L321 116L323 117L321 107L324 104L324 101L326 99L329 103L329 99L329 97L334 99L336 103L341 100L349 100L352 101L352 103L356 107L361 108L369 104L367 109L370 112L366 117ZM34 194L30 193L36 189L35 187L27 189L25 188L33 184L33 181L39 181L42 178L46 180L44 183L49 185L43 189L39 189L34 194Z","35":"M719 136L716 133L715 129L713 128L712 125L719 125L721 122L722 124L725 126L729 123L736 124L734 128L740 129L739 134L740 135L742 136L741 138L744 142L746 141L748 145L744 148L746 149L737 158L735 153L737 152L737 150L734 148L725 147L718 140L719 136ZM759 158L754 159L756 155L756 153L752 152L753 148L750 143L758 146L755 143L756 140L748 141L748 136L744 138L747 132L744 133L744 128L740 126L742 124L741 120L750 115L751 111L750 109L761 109L756 106L761 105L762 102L763 105L769 107L772 103L776 105L783 99L783 102L782 103L785 110L779 114L777 122L782 131L801 137L824 134L846 128L847 133L854 138L852 144L856 145L858 149L856 149L856 152L854 154L858 159L858 162L863 169L864 175L874 176L877 180L876 182L879 185L890 187L896 183L898 181L897 178L899 175L901 176L902 172L908 172L911 169L913 169L915 164L914 160L919 157L927 159L929 157L933 162L938 161L943 166L950 164L953 167L962 170L959 171L959 176L961 177L959 178L960 178L961 182L962 183L962 188L959 191L958 195L959 201L965 212L962 217L964 219L963 224L967 231L956 244L954 253L958 268L957 272L960 275L959 283L960 289L962 288L963 292L966 313L972 320L969 326L971 328L969 332L973 342L972 345L965 349L948 348L948 353L941 355L936 379L932 382L932 386L934 389L926 394L928 397L927 402L926 405L924 405L921 410L923 413L920 420L893 413L894 411L890 409L888 403L884 404L880 401L874 401L867 400L866 402L870 409L868 412L861 412L855 417L842 419L839 423L840 424L834 425L831 432L830 439L828 439L826 443L819 442L814 444L814 446L811 447L804 444L800 447L788 445L787 443L784 445L780 444L775 448L762 451L756 457L754 456L754 450L753 449L744 458L738 457L736 460L735 464L728 464L725 470L723 468L726 467L725 465L721 465L723 455L719 453L720 443L717 439L723 436L722 434L734 432L733 429L728 429L728 425L718 426L718 423L730 416L731 408L736 406L739 401L735 398L735 389L731 394L726 397L722 395L723 392L725 391L721 386L720 381L724 379L723 377L727 377L729 371L725 366L724 361L722 360L722 357L718 356L714 349L706 351L703 347L692 344L681 346L681 343L684 340L682 337L683 335L687 329L692 325L704 326L708 322L708 317L706 315L697 316L693 317L693 322L688 322L688 318L690 314L688 310L688 306L681 297L685 292L693 294L690 290L695 287L696 284L697 273L695 271L705 271L703 266L705 258L712 254L719 254L723 257L722 255L725 252L722 252L721 251L722 249L729 248L730 246L729 243L735 241L736 244L744 248L747 247L746 243L749 241L753 240L755 243L757 243L754 239L757 238L757 236L758 235L755 226L763 224L763 220L760 220L759 217L760 213L761 212L761 209L763 208L760 206L762 200L758 196L758 193L759 190L764 187L765 185L763 182L764 180L768 178L765 172L765 170L767 170L768 167L766 160L764 159L765 157L763 154L759 158Z","56":"M420 474L416 471L411 474L400 466L399 463L402 463L418 466L422 470L420 474ZM463 576L460 574L459 567L457 566L458 564L457 559L460 560L459 558L461 554L463 557L467 557L467 560L471 559L478 563L481 562L482 568L485 574L489 574L494 579L500 578L504 581L502 582L500 589L496 591L489 587L485 589L479 584L473 586L471 584L467 587L460 579L463 576ZM387 280L394 282L407 280L409 283L413 283L417 280L420 284L416 288L417 290L421 294L425 290L427 291L431 287L437 287L438 285L443 288L442 292L444 292L447 290L450 291L452 295L455 295L462 291L468 295L468 290L473 287L477 289L481 286L482 289L485 287L487 283L486 280L487 275L492 272L496 274L499 271L501 273L509 273L511 276L514 276L513 277L514 280L515 284L518 285L517 288L531 285L542 287L544 291L551 295L561 293L567 302L567 305L569 314L572 310L574 304L585 305L586 303L592 298L595 299L597 303L596 304L597 307L596 307L598 310L592 322L594 324L593 327L596 328L596 332L599 329L599 331L603 332L611 324L614 319L617 320L621 317L620 316L621 311L620 310L625 306L629 298L628 295L624 290L630 289L635 290L635 286L637 286L639 289L643 287L644 284L654 286L655 291L661 295L661 300L665 305L667 300L669 300L670 303L673 301L675 297L682 298L688 306L688 310L690 314L688 318L688 322L693 322L693 317L697 316L708 316L708 322L704 326L692 325L687 329L683 335L682 337L684 340L681 343L681 346L692 344L703 347L706 351L714 349L716 351L718 356L722 357L722 360L724 361L725 366L729 371L727 377L723 377L724 379L720 381L721 386L725 391L723 392L722 395L726 397L731 394L735 389L735 398L739 401L736 406L731 408L730 416L718 423L718 426L728 425L728 429L733 429L734 432L722 434L723 436L717 439L720 443L719 453L723 455L721 465L725 465L726 467L723 469L728 475L727 480L723 484L724 488L723 489L725 491L723 499L725 501L724 504L720 506L717 505L717 506L711 508L712 517L709 519L703 516L705 515L705 511L698 512L691 518L686 515L689 511L683 512L679 510L678 517L675 520L675 527L674 529L666 531L662 528L655 530L651 529L650 523L643 528L642 533L640 533L637 536L632 530L635 525L632 518L636 517L640 521L644 517L650 517L646 517L640 511L632 510L631 507L624 507L624 506L620 511L610 509L608 510L607 512L602 514L604 511L606 512L608 509L606 508L607 506L615 508L612 505L617 504L613 503L615 500L619 498L616 496L614 498L614 497L615 495L612 494L613 500L610 501L611 503L608 505L605 498L607 492L605 494L604 498L605 499L602 498L605 503L603 505L594 499L595 500L593 501L595 502L593 502L594 504L596 503L597 505L604 507L602 510L603 507L600 510L594 509L594 512L591 516L592 518L581 513L568 517L565 521L560 520L552 516L552 511L551 509L552 509L550 509L543 502L539 504L542 500L538 501L536 499L538 498L537 496L538 494L541 494L541 496L542 494L544 496L545 493L545 497L547 496L546 499L550 498L549 501L551 503L553 502L551 501L552 499L554 500L557 498L556 500L558 503L557 500L559 501L558 496L562 496L561 500L563 502L563 499L566 497L567 500L568 499L568 502L571 502L571 500L571 503L576 500L578 501L580 499L578 497L583 488L582 485L583 485L583 487L584 488L584 489L585 488L585 485L587 484L587 487L588 483L588 479L590 479L589 473L587 473L589 470L586 470L588 468L586 468L583 464L585 469L583 470L586 473L583 472L582 474L586 475L587 478L586 479L584 475L582 476L584 477L583 480L586 480L581 484L581 480L578 479L579 481L573 476L568 475L569 472L578 477L577 472L575 473L573 471L574 468L572 467L571 470L568 470L568 471L566 468L567 467L565 466L565 469L568 472L567 474L560 473L555 477L556 474L549 473L548 475L550 476L547 479L550 480L548 482L543 480L542 486L544 488L542 490L541 486L538 486L539 485L538 484L537 484L536 487L534 486L536 480L534 484L533 479L532 486L528 478L529 474L532 472L527 472L527 468L524 467L525 465L522 461L524 469L526 470L528 477L526 476L525 477L526 478L524 478L528 482L524 485L529 488L532 494L534 496L528 496L527 493L526 497L523 495L522 494L524 495L524 491L519 488L519 484L518 486L520 492L518 491L516 493L512 484L511 485L513 492L507 485L507 488L505 489L505 492L502 490L495 493L493 489L496 490L496 488L493 488L488 482L487 490L491 489L487 499L487 508L490 512L490 517L499 526L492 525L490 523L487 524L484 521L484 518L481 505L484 505L486 500L485 488L481 479L472 473L469 467L470 463L469 457L474 454L473 453L475 452L480 453L481 450L482 451L483 448L487 446L482 447L481 448L482 449L478 448L483 445L483 441L485 441L484 444L487 445L487 442L490 439L488 438L494 440L492 437L482 440L484 436L486 436L483 435L486 430L483 432L483 429L480 434L482 435L480 437L478 436L478 434L474 433L474 431L471 431L473 431L473 436L476 434L478 437L477 440L479 445L477 447L477 444L472 445L471 448L474 449L472 451L469 450L469 447L468 448L470 451L469 452L471 452L467 459L469 460L468 466L455 454L448 450L438 448L435 451L436 446L438 448L443 446L452 451L453 450L450 446L445 446L446 443L443 445L442 443L438 444L436 446L433 443L436 444L437 441L438 441L436 438L438 437L437 435L441 437L440 434L443 435L447 430L449 422L451 423L452 420L450 417L450 415L453 414L449 417L451 422L448 421L447 424L444 427L442 424L443 430L438 432L436 426L434 425L434 422L431 417L430 413L427 411L428 403L428 408L425 409L430 415L429 418L431 419L433 426L436 428L436 432L434 431L436 432L435 435L433 436L433 441L428 446L419 445L415 448L411 447L412 446L402 436L401 430L396 424L396 416L398 411L394 407L393 402L398 395L397 399L405 404L408 400L412 400L414 396L414 391L420 389L426 390L424 390L424 377L421 376L424 376L423 372L427 372L428 369L425 363L427 358L425 357L422 352L415 358L411 357L410 362L407 360L404 352L398 352L395 347L392 348L389 346L383 349L380 347L375 350L370 349L368 341L365 337L365 331L363 331L362 324L354 321L357 320L355 314L357 311L349 310L350 308L348 305L352 302L351 299L354 297L353 295L387 280Z"},"c":{"Vannes":[572,461],"Lorient":[432,430],"Pontivy":[526,320],"Auray":[520,458],"Ploërmel":[656,367],"Lannion":[412,92],"Rennes":[821,305],"Brest":[176,210],"Quimper":[265,345],"Saint-Brieuc":[571,167],"Morlaix":[327,145],"Guingamp":[483,150]},"h":618,"r":93};
 const PHONE_SVG='<svg viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>';
 const GLYPH={
-  folder:'<svg class="glyph" viewBox="0 0 64 52"><path d="M3 8a4 4 0 0 1 4-4h16l5 5h29a4 4 0 0 1 4 4v3H3z" fill="var(--folder-dark)"/><rect x="3" y="13" width="58" height="36" rx="4" fill="var(--folder)"/><rect x="3" y="13" width="58" height="3" fill="#fff" opacity=".35"/></svg>',
+  folder:'<svg class="glyph" viewBox="0 0 64 52"><path d="M3 8a4 4 0 0 1 4-4h16l5 5h29a4 4 0 0 1 4 4v3H3z" fill="var(--folder-dark)"/><rect x="3" y="13" width="58" height="36" rx="4" fill="var(--folder)"/><rect x="3" y="13" width="58" height="3" fill="#fff" opacity=".35"/><path class="snowcap" d="M3 15.5c0-3 3-4.5 6-4 2-2 6-2 8 0 3-1.5 7-1 9 .5 3-1.5 8-1.5 10 0 2.5-1.5 7-1.5 9 0 3-1 7-.5 8 1.5.8 1.2.6 2.6-1 3-1.4 1.4-3 .4-4 1.6-1 2.6-2.6 2.6-3 0-2 1-5 1-7 0-1 2.4-3 2.4-3.6 0-2.4.8-6 .8-8 0-2 1-4.5.6-5.5-.6-1.4 1-3.4.6-4-.8z" fill="#fff"/></svg>',
   file:'<svg class="glyph file" viewBox="0 0 44 56"><path d="M4 2h26l12 12v38a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#fff" stroke="#d5d5d0"/><path d="M30 2v12h12" fill="#eee" stroke="#d5d5d0"/><rect x="9" y="34" width="26" height="10" rx="2" fill="#e5484d"/><text x="22" y="41.6" font-size="7" font-family="Arial" font-weight="700" fill="#fff" text-anchor="middle">PDF</text></svg>',
   trash:'<svg class="glyph trash" viewBox="0 0 46 54"><rect x="6" y="8" width="34" height="44" rx="4" fill="#dcdcd8" stroke="#b9b9b4"/><path d="M13 14v32M19 14v32M27 14v32M33 14v32" stroke="#a9a9a4" stroke-width="1.5"/><rect x="3" y="4" width="40" height="6" rx="3" fill="#c9c9c4"/><path d="M14 4c2-3 4-3 6-1 3-3 7-2 9 1" stroke="#efa7b6" stroke-width="2" fill="none"/></svg>'
 };
@@ -868,6 +949,7 @@ ICONS.forEach(ic=>{
   makeDraggable(b,b,{onClick:()=>{selectIcon(b);open(ic.id);}});
 });
 document.querySelectorAll('.menubar [data-open],.hello [data-open]').forEach(b=>b.addEventListener('click',()=>open(b.dataset.open)));
+clock.title='Ouvrir le calendrier';clock.addEventListener('click',()=>open('calendar'));
 function selectIcon(b){document.querySelectorAll('.icon.selected').forEach(x=>x.classList.remove('selected'));if(b)b.classList.add('selected');}
 $('#desktop').addEventListener('pointerdown',e=>{if(e.target.id==='desktop')selectIcon(null);});
 makeDraggable($('#note'),$('#note'),{});
@@ -1144,6 +1226,55 @@ function build(id){
       feat(false);paint();
     }};
   }
+  if(id==='calendar'){
+    const MONTHS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+    const day0=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate());
+    const T=day0(new Date()),S=STAGE.start,E=STAGE.end,DAY=864e5;
+    const diff=(a,b)=>Math.round((day0(b)-day0(a))/DAY);
+    const total=diff(S,E)+1,weeks=Math.round(total/7);
+    const fmt=d=>d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+    let big,label,sub,pct;
+    if(T<S){big=diff(T,S);label='Jours avant le stage';sub='Rendez-vous le '+S.getDate()+' '+MONTHS[S.getMonth()]+' '+S.getFullYear()+' 🎉';pct=0;}
+    else if(T<=E){big=diff(T,E);label='Jours de stage restants';sub='Le stage est en cours !';pct=Math.round(diff(S,T)/total*100);}
+    else{big='✓';label='Stage terminé';sub='Merci à toute l’équipe !';pct=100;}
+    return {title:'Calendrier — Mon stage',w:940,h:620,
+    html:'<div class="cal"><aside class="cal-side">'+
+      '<div class="cal-count"><b>'+big+'</b><div><small>'+label+'</small><span>'+sub+'</span>'+(T>=S?'<div class="cal-bar"><i style="width:'+pct+'%"></i></div>':'')+'</div></div>'+
+      '<div class="cal-facts"><div><em>Début</em><b>'+S.getDate()+' '+MONTHS[S.getMonth()]+' '+S.getFullYear()+'</b></div><div><em>Fin</em><b>'+E.getDate()+' '+MONTHS[E.getMonth()]+' '+E.getFullYear()+'</b></div><div><em>Durée</em><b>'+weeks+' semaines</b></div><div><em>Domaine</em><b>Communication</b></div><div><em>Formation</em><b>BUT MMI · Lannion</b></div></div>'+
+      '<div class="cal-legend"><span><i style="background:rgba(239,167,182,.7)"></i>Période de stage</span><span><i style="background:#e5484d;border-radius:50%"></i>Aujourd’hui</span></div>'+
+      '<button class="cal-cta" data-go="contact">Je suis dispo : me contacter →</button></aside>'+
+      '<section class="cal-main"><div class="cal-top"><h2></h2><button class="cal-jump">📌 Voir mon stage</button><div class="cal-nav"><button data-m="-1" aria-label="Mois précédent">‹</button><button data-m="0">Aujourd’hui</button><button data-m="1" aria-label="Mois suivant">›</button></div></div>'+
+      '<div class="cal-dow"><span>Lun</span><span>Mar</span><span>Mer</span><span>Jeu</span><span>Ven</span><span>Sam</span><span>Dim</span></div><div class="cal-grid"></div></section></div>',
+    init(w){
+      const grid=$('.cal-grid',w),title=$('.cal-top h2',w);
+      let y=S.getFullYear(),m=S.getMonth();
+      const inStage=d=>d>=S&&d<=E;
+      const paint=()=>{
+        title.innerHTML=MONTHS[m].charAt(0).toUpperCase()+MONTHS[m].slice(1)+' <span>'+y+'</span>';
+        const first=new Date(y,m,1),off=(first.getDay()+6)%7,start=new Date(y,m,1-off);
+        const rows=Math.ceil((off+new Date(y,m+1,0).getDate())/7);
+        let h='';
+        for(let i=0;i<rows*7;i++){
+          const d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i),col=i%7;
+          const st=inStage(d),prev=new Date(d.getTime()-DAY),next=new Date(d.getTime()+DAY);
+          const cls=['cal-d'];if(d.getMonth()!==m)cls.push('out');if(col>4)cls.push('we');if(+d===+T)cls.push('today');
+          if(st){cls.push('stage');if(col===0||!inStage(day0(prev)))cls.push('s0');if(col===6||!inStage(day0(next)))cls.push('s1');}
+          let inner='<span class="n">'+d.getDate()+'</span>';
+          if(st&&(col===0||+d===+S))inner+='<span class="ev" style="max-width:calc('+(7-col)*100+'% - 24px)">'+esc(STAGE.label)+'</span>';
+          if(+d===+S)inner+='<span class="pin">🚀 Début</span>';
+          if(+d===+E)inner+='<span class="pin end">🏁 Fin</span>';
+          h+='<div class="'+cls.join(' ')+'" title="'+esc(fmt(d))+(st?' · '+esc(STAGE.label):'')+'">'+inner+'</div>';
+        }
+        grid.innerHTML=h;grid.style.animation='none';void grid.offsetWidth;grid.style.animation='';
+      };
+      $('.cal-nav',w).addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;const k=+b.dataset.m;
+        if(k===0){y=T.getFullYear();m=T.getMonth();}else{m+=k;if(m<0){m=11;y--;}if(m>11){m=0;y++;}}paint();});
+      $('.cal-jump',w).onclick=()=>{y=S.getFullYear();m=S.getMonth();paint();};
+      $('.cal-cta',w).onclick=()=>open('contact');
+      w.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){$('[data-m="'+(e.key==='ArrowLeft'?-1:1)+'"]',w).click();}});
+      paint();
+    }};
+  }
   if(id==='skills')return {title:'Compétences',w:740,h:540,
     html:'<div class="skills-win"><div class="skills-head"><h2>Mes outils</h2><span class="count"></span></div>'+
       '<div class="skills-hint">Attrape une bulle pour découvrir à quoi me sert chaque logiciel. Attention, elles sont un peu timides…</div>'+
@@ -1320,6 +1451,7 @@ const DOCK=[
   {id:'photos',label:'Photos',bg:'#fff',ic:PHOTOS_DOCK_SVG},
   {id:'spotify',label:'Spotify',bg:'#fff',ic:SPOTIFY_DOCK_SVG},
   {id:'plans',label:'Plans',bg:'#fff',ic:PLANS_DOCK_SVG},
+  {id:'calendar',label:'Calendrier',bg:'#fff',ic:calendarDockSVG()},
   {id:'skills',label:'Compétences',bg:'linear-gradient(#ffffff,#e9e9ec)',ic:SKILLS_DOCK_SVG},
   {id:'projets',label:'Projets',bg:'linear-gradient(#8fd0f7,#4fa3e0)',ic:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>'},
   {id:'awf',label:'À l’West Fest',ic:'<img src="'+THUMB.awf+'" alt="">'},
@@ -1410,6 +1542,43 @@ if(matchMedia('(pointer:fine)').matches){
   addEventListener('pointerdown',()=>head.classList.add('is-down'));
   addEventListener('pointerup',()=>head.classList.remove('is-down'));
 }
+})();
+/* ---------- Noël : guirlande + neige ---------- */
+(function(){
+  const g=document.getElementById('garland');
+  const COLORS=['#e0455b','#f2c94c','#2f8f5b','#f39ab3','#5aa9e6'];
+  function drawGarland(){
+    const w=innerWidth,step=46,sag=14,n=Math.ceil(w/step)+1;let d='M0 2',bulbs='';
+    for(let i=0;i<n;i++){
+      const x0=i*step,x1=x0+step;d+=' Q'+(x0+step/2)+' '+(2+sag*2)+' '+x1+' 2';
+      const bx=x0+step/2,by=2+sag;const c=COLORS[i%COLORS.length];
+      bulbs+='<rect x="'+(bx-2.5)+'" y="'+(by-1)+'" width="5" height="4" rx="1" fill="#5d6b63"/>'+
+        '<ellipse class="bulb" style="animation-delay:'+(-(i*0.37)%2.4).toFixed(2)+'s" cx="'+bx+'" cy="'+(by+8)+'" rx="4.5" ry="6.5" fill="'+c+'"/>';
+    }
+    g.innerHTML='<svg viewBox="0 0 '+w+' 34" preserveAspectRatio="none"><path d="'+d+'" fill="none" stroke="#3d5a4a" stroke-width="1.4"/>'+bulbs+'</svg>';
+  }
+  drawGarland();addEventListener('resize',drawGarland);
+
+  const cv=document.getElementById('snow'),ctx=cv.getContext('2d');
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let W,H,flakes=[];
+  function size(){const r=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*r;cv.height=H*r;ctx.setTransform(r,0,0,r,0,0);}
+  size();addEventListener('resize',size);
+  const count=Math.round(Math.min(110,W*H/14000));
+  for(let i=0;i<count;i++)flakes.push({x:Math.random()*W,y:Math.random()*H,r:1.2+Math.random()*2.6,v:.3+Math.random()*.8,s:Math.random()*6.28,a:.35+Math.random()*.45});
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    for(const f of flakes){
+      ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.283);
+      ctx.fillStyle='rgba(155,180,205,'+f.a+')';ctx.fill();
+    }
+  }
+  function step(){
+    for(const f of flakes){f.y+=f.v;f.s+=.012;f.x+=Math.sin(f.s)*.35;if(f.y>H+5){f.y=-5;f.x=Math.random()*W;}}
+    draw();if(!document.hidden)requestAnimationFrame(step);
+  }
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!reduce)requestAnimationFrame(step);});
+  reduce?draw():requestAnimationFrame(step);
 })();
 </script>
 </body>
