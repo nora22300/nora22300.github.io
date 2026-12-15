@@ -5,6 +5,12 @@
 <meta name="theme-color" media="(max-width:760px)" content="#56646f">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Nora Sillé — Portfolio</title>
+<!-- Plein écran quand le site est ajouté à l'écran d'accueil du téléphone -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Nora Sillé">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:url" content="https://nora22300.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Nora Sillé — Portfolio">
@@ -668,6 +674,7 @@
     .ios-search .x{border:0;background:none;color:#fff;font:inherit;font-size:16px;padding:10px 2px;cursor:pointer}
     .ios-search .none{display:none;text-align:center;font-size:15px;opacity:.85}
     /* Notes : galerie comme dans l'app de l'iPhone */
+    .window:has(.notes){top:0!important;padding-top:var(--sb)}
     .window:has(.notes) .titlebar,.notes .notes-side{display:none}
     .window:has(.notes),.window:has(.notes) .wbody,.window:has(.notes) .ios-bar{background:#000}
     .window:has(.notes) .ios-bar::before,.window:has(.notes) .ios-bar::after,.window:has(.notes) .ios-bar>*{background:#fff}
@@ -769,7 +776,13 @@
     .ios-bar::before{content:"";display:block;width:134px;height:5px;border-radius:9px;background:#1f2420;margin:0 auto}
   }
   /* Vrai téléphone : l'heure, le wifi et la batterie sont déjà affichés par l'appareil */
-  @media (max-width:760px) and (hover:none) and (pointer:coarse){body{--sb:0px!important}.menubar{display:none}}
+  @media (max-width:760px) and (hover:none) and (pointer:coarse){body{--sb:env(safe-area-inset-top,0px)!important}.menubar{display:none}}
+  /* Ouvert depuis l'écran d'accueil : plein écran, on laisse la place à la barre du bas */
+  @media (display-mode:standalone) and (max-width:760px) and (orientation:portrait){
+    .ios-pages{top:calc(var(--sb) + 8px);bottom:calc(var(--ic) + 92px)}
+    .ios-pill{bottom:calc(var(--ic) + 58px)}.dock-wrap{bottom:24px}
+    .ios-lock{padding-bottom:30px}
+  }
   @media (max-width:350px){.wd-name{padding:0 8px}.wd-name b{font-size:38px}.wd-name span{font-size:10.5px;margin-top:3px}}
   /* Téléphone en paysage : 8 colonnes */
   @media (max-height:500px) and (max-width:960px){
