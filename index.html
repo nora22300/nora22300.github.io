@@ -8,7 +8,7 @@
 <!-- Plein écran quand le site est ajouté à l'écran d'accueil du téléphone -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Nora Sillé">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:url" content="https://nora22300.github.io/">
@@ -782,6 +782,8 @@
     .ios-pages{top:calc(var(--sb) + 8px);bottom:calc(var(--ic) + 92px)}
     .ios-pill{bottom:calc(var(--ic) + 58px)}.dock-wrap{bottom:24px}
     .ios-lock{padding-bottom:30px}
+    /* l'iPhone affiche déjà sa propre barre en bas */
+    .ios-bar{padding:0 0 max(14px,env(safe-area-inset-bottom))}.ios-bar::before{display:none!important}
   }
   @media (max-width:350px){.wd-name{padding:0 8px}.wd-name b{font-size:38px}.wd-name span{font-size:10.5px;margin-top:3px}}
   /* Téléphone en paysage : 8 colonnes */
