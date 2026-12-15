@@ -7,7 +7,7 @@
 <meta property="og:url" content="https://nora22300.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Nora Sillé — Portfolio">
-<meta property="og:description" content="Étudiante en BUT MMI à Lannion : communication, audiovisuel, design et web. À la recherche d’un stage en communication du 4 avril au 18 juin 2027.">
+<meta property="og:description" content="Étudiante en BUT MMI à Lannion : communication, audiovisuel, design et web. À la recherche d’un stage en communication ou graphisme du 4 avril au 18 juin 2027.">
 <meta property="og:image" content="https://nora22300.github.io/img/apercu.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Portfolio de Nora Sillé, étudiante en BUT MMI à Lannion : communication, audiovisuel, design et web.">
@@ -72,6 +72,7 @@
   .hello h1 span{color:var(--pink);font-style:normal}
   .hello-tag{margin:18px 0 0;font-size:clamp(13px,1.15vw,15.5px);line-height:1.6;color:#4a4e4a}
   .hello-tag b{color:#1f231f;font-weight:600;background:linear-gradient(transparent 60%,#f9c9d3 60%)}
+  .tag-sep{display:none}
   .hello-cta{pointer-events:auto;margin-top:14px;border:0;border-radius:99px;padding:9px 18px;font:inherit;font-size:13.5px;font-weight:600;color:#fff;background:#1f231f;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.15);transition:transform .2s,background .2s}
   .hello-cta:hover{transform:translateY(-2px);background:#2f7a4f}
   .hint{position:fixed;left:50%;bottom:150px;transform:translate(-50%,12px);opacity:0;z-index:900;display:flex;align-items:center;gap:10px;padding:10px 12px 10px 16px;border-radius:14px;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);box-shadow:0 10px 30px rgba(0,0,0,.14);font-size:13.5px;color:#2a2e2a;transition:opacity .4s,transform .4s;white-space:nowrap}
@@ -541,7 +542,8 @@
     .hello-tag{font-size:13px}
     .hint{bottom:70px;white-space:normal;width:86%;font-size:12.5px}
     .icon{position:static!important;width:auto}
-    .icons{position:absolute;top:34%;left:0;right:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px 6px;padding:0 10px}
+    .tag-sep{display:inline}.tag-br{display:none}
+    .icons{position:absolute;top:36%;left:0;right:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px 6px;padding:0 10px}
     .window{left:6px!important;right:6px;top:38px!important;width:auto!important;height:calc(100vh - 120px)!important}
     .proj,.about,.contact{grid-template-columns:1fr}
     .gal{height:240px;min-height:240px}
@@ -629,7 +631,7 @@
     <span class="holly" aria-hidden="true">🎄</span>
     <h2>À faire :</h2>
     <ul>
-      <li>Décrocher mon stage en communication</li>
+      <li>Décrocher mon stage en communication ou graphisme</li>
       <li>Boire de l'eau</li>
       <li class="done">Finir le montage avant 3 h du matin</li>
       <li>Trouver LA police parfaite</li>
@@ -643,7 +645,7 @@
   <div class="hello">
     <small>bienvenue sur mon</small>
     <h1>portfolio<span>.</span></h1>
-    <p class="hello-tag">Nora Sillé · étudiante en BUT MMI à Lannion<br>à la recherche d’un <b>stage en communication</b> · du 4 avril au 18 juin 2027</p>
+    <p class="hello-tag">Nora Sillé · étudiante en BUT MMI à Lannion<br>à la recherche d’un <b>stage en communication ou graphisme</b><span class="tag-sep"> · </span><br class="tag-br">du 4 avril au 18 juin 2027</p>
     <button class="hello-cta" data-open="contact">Me contacter →</button>
   </div>
 
@@ -887,6 +889,7 @@ const PHOTOS = [
   {src:'img/chat-video.mp4', poster:'img/chat-video.jpg', video:'0:05', cap:'Sieste au soleil ☀️', place:'À la maison', album:'quotidien', fav:true},
   {src:'img/suede-uppsala.jpg',   cap:'Avec ma correspondante suédoise 🇸🇪',     place:'Uppsala, Suède',  album:'voyages',  fav:true},
   {src:'img/tournage-garage.jpg', cap:'Tournage pour le projet « Atelier Trema »', place:'Tournage',        album:'tournages',fav:true},
+  {src:'img/montage-interview.jpg', cap:'Montage d’une interview sur Premiere Pro 🎬', place:'Montage', album:'tournages', fav:true},
   {src:'img/dji-pocket.jpg',      cap:'Mon fidèle compagnon de tournage',  place:'DJI Osmo Pocket 🎥',album:'quotidien',fav:true},
   {src:'img/copines.jpg',         cap:'Notre plus beau bal de fin d’année ✨', place:'Bal de fin d’année',  album:'quotidien',fav:true},
   {src:'img/chat.jpg',            cap:'La vraie boss de la maison 🐱',     place:'À la maison',     album:'quotidien',fav:true},
@@ -920,7 +923,7 @@ const YT = {
 };
 const YOUTUBE_DOCK_SVG='<svg viewBox="0 0 48 48" style="width:100%;height:100%"><rect width="48" height="48" fill="#fff"/><rect x="7" y="12" width="34" height="24" rx="7" fill="#ff0033"/><path d="M21 18.5v11l9.5-5.5z" fill="#fff"/></svg>';
 /* Calendrier : dates du stage recherché (mois de 0 à 11 : 3 = avril, 5 = juin) */
-const STAGE = {start:new Date(2027,3,4), end:new Date(2027,5,18), label:'Stage en communication'};
+const STAGE = {start:new Date(2027,3,4), end:new Date(2027,5,18), label:'Stage en communication ou graphisme'};
 function calendarDockSVG(){
   const d=new Date(),wd=d.toLocaleDateString('fr-FR',{weekday:'short'});
   return '<svg viewBox="0 0 48 48" style="width:100%;height:100%"><rect width="48" height="48" fill="#fff"/>'+
@@ -1242,7 +1245,7 @@ function build(id){
     return {title:'Calendrier — Mon stage',w:940,h:620,
     html:'<div class="cal"><aside class="cal-side">'+
       '<div class="cal-count"><b>'+big+'</b><div><small>'+label+'</small><span>'+sub+'</span>'+(T>=S?'<div class="cal-bar"><i style="width:'+pct+'%"></i></div>':'')+'</div></div>'+
-      '<div class="cal-facts"><div><em>Début</em><b>'+S.getDate()+' '+MONTHS[S.getMonth()]+' '+S.getFullYear()+'</b></div><div><em>Fin</em><b>'+E.getDate()+' '+MONTHS[E.getMonth()]+' '+E.getFullYear()+'</b></div><div><em>Durée</em><b>'+weeks+' semaines</b></div><div><em>Domaine</em><b>Communication</b></div><div><em>Formation</em><b>BUT MMI · Lannion</b></div></div>'+
+      '<div class="cal-facts"><div><em>Début</em><b>'+S.getDate()+' '+MONTHS[S.getMonth()]+' '+S.getFullYear()+'</b></div><div><em>Fin</em><b>'+E.getDate()+' '+MONTHS[E.getMonth()]+' '+E.getFullYear()+'</b></div><div><em>Durée</em><b>'+weeks+' semaines</b></div><div><em>Domaine</em><b>Com. ou graphisme</b></div><div><em>Formation</em><b>BUT MMI · Lannion</b></div></div>'+
       '<div class="cal-legend"><span><i style="background:rgba(239,167,182,.7)"></i>Période de stage</span><span><i style="background:#e5484d;border-radius:50%"></i>Aujourd’hui</span></div>'+
       '<button class="cal-cta" data-go="contact">Je suis dispo : me contacter →</button></aside>'+
       '<section class="cal-main"><div class="cal-top"><h2></h2><button class="cal-jump">📌 Voir mon stage</button><div class="cal-nav"><button data-m="-1" aria-label="Mois précédent">‹</button><button data-m="0">Aujourd’hui</button><button data-m="1" aria-label="Mois suivant">›</button></div></div>'+
@@ -1360,7 +1363,7 @@ function build(id){
       }));
     }};
   if(id==='plans')return {title:'Plans — Où je cherche mon stage',w:900,h:580,html:
-    '<div class="plans"><aside class="pl-side"><h3>📍 Ma zone de recherche</h3><p class="pl-sub">Stage en communication · 4 avril → 18 juin 2027</p>'+
+    '<div class="plans"><aside class="pl-side"><h3>📍 Ma zone de recherche</h3><p class="pl-sub">Stage en communication ou graphisme · 4 avril → 18 juin 2027</p>'+
     '<button class="pl-place" data-go="56"><span class="pl-pin" style="background:#2f7cf6">56</span><span><b>Morbihan (56)</b><small>Vannes, Lorient, Auray, Pontivy, Ploërmel…</small><span class="pl-tag" style="background:#dbeafe;color:#1d4ed8">Zone prioritaire</span></span></button>'+
     '<button class="pl-place" data-go="lannion"><span class="pl-pin" style="background:#f59e0b">22</span><span><b>Lannion et alentours</b><small>Perros-Guirec, Trégastel, Tréguier, Guingamp, Morlaix…</small><span class="pl-tag" style="background:#fef3c7;color:#b45309">Aussi possible</span></span></button>'+
     '<button class="pl-place on" data-go="all"><span class="pl-pin" style="background:#8e8e93">🗺️</span><span><b>Vue d’ensemble</b><small>Les deux zones sur la carte</small></span></button>'+
@@ -1388,7 +1391,7 @@ function build(id){
     '<div class="kicker">À propos de moi</div><h2>Curieuse, créative, toujours avec une caméra pas loin.</h2>'+
     '<p>Bonjour, moi c’est Nora. Les pieds en Bretagne et le cœur à La Réunion, je suis étudiante en BUT MMI à l’IUT de Lannion.</p>'+
     '<p>Je me suis tournée vers MMI parce que j’aime autant <strong>imaginer une campagne</strong> que <strong>la rendre concrète en vidéo, en image ou sur le web</strong>. J’apprécie particulièrement les projets où l’on travaille en équipe et où il faut transformer une idée en vraie expérience de communication.</p>'+
-    '<div class="facts"><div class="fact"><strong>BUT MMI</strong>IUT de Lannion · 2025–2028</div><div class="fact"><strong>Recherche</strong>Stage en communication · 4 avril → 18 juin 2027 (11 semaines)</div><div class="fact"><strong>Outils</strong>Figma · Photoshop · Illustrator</div><div class="fact"><strong>Audiovisuel</strong>DaVinci Resolve · tournage · montage</div></div>'+
+    '<div class="facts"><div class="fact"><strong>BUT MMI</strong>IUT de Lannion · 2025–2028</div><div class="fact"><strong>Recherche</strong>Stage en communication ou graphisme · 4 avril → 18 juin 2027 (11 semaines)</div><div class="fact"><strong>Outils</strong>Figma · Photoshop · Illustrator</div><div class="fact"><strong>Audiovisuel</strong>DaVinci Resolve · tournage · montage</div></div>'+
     '<div class="skills"><span class="tag">Communication</span><span class="tag">Audiovisuel</span><span class="tag">Design</span><span class="tag">UX / Web</span><span class="tag">Gestion de projet</span></div>'+
     '</div></div>'};
   if(id==='contact')return {title:'Contact',w:620,h:370,html:
