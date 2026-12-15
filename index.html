@@ -187,6 +187,7 @@
 
   /* Fenêtre Notes */
   .notes{display:grid;grid-template-columns:230px 1fr;height:100%;background:#fff}
+  .ng,.ng-bar,.ng-back{display:none}
   .notes-side{background:#f6f5f2;border-right:1px solid #e6e4df;overflow:auto;padding:12px 10px}
   .notes-side .folder{font-size:11px;font-weight:700;color:#a09a8c;text-transform:uppercase;letter-spacing:.08em;padding:4px 10px 10px}
   .nitem{display:block;width:100%;text-align:left;border:0;background:none;border-radius:9px;padding:10px 12px;cursor:pointer;margin-bottom:2px}
@@ -602,7 +603,7 @@
     .menubar .right svg{display:block;width:19px;height:19px}
     .menubar .right svg:nth-of-type(1){order:2;width:23px;height:23px}
     .menubar .right svg:nth-of-type(3),.hint{display:none}
-    .garland{top:calc(var(--sb) - 2px)}
+    .garland{display:none} /* pas de guirlande sur téléphone */
     .snow{display:none} /* pas de neige sur téléphone */
     /* Pages */
     .desktop>.hello,.desktop>.icons{display:none}
@@ -631,6 +632,13 @@
     .ios-w.wide{grid-column:span 4}.ios-w.wide .wd{width:calc(var(--cell)*3 + var(--ic))}
     .ios-w.tall{grid-row:span 3}.ios-w.tall .wd{height:calc(var(--p)*2 + var(--ic))}
     .wd>img{width:100%;height:100%;object-fit:cover;display:block}
+    .wd-photo{background:#2b2b2e}
+    .wd-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s ease}.wd-photo img.on{opacity:1}
+    .wd-me{position:absolute;inset:auto 0 0;display:flex;flex-direction:column;align-items:center;padding:20px 8px 9px;background:linear-gradient(transparent,rgba(0,0,0,.4))}
+    .wd-me i{font-style:normal;font-size:12.5px;font-weight:600;line-height:1;padding:6px 10px;border-radius:99px;background:#fff;color:#b8405f;white-space:nowrap}
+    .wd-me em{display:inline-block;font-style:normal;animation:wdgo 1.6s ease-in-out infinite}
+    @keyframes wdgo{50%{transform:translateX(3px)}}
+    @media (prefers-reduced-motion:reduce){.wd-me em{animation:none}}
     .wd-name{background:#000!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 14px}
     .wd-name b{font:italic 400 clamp(46px,calc(var(--p)*.68),66px)/.95 var(--serif);letter-spacing:-.02em;color:#f3a9bb}
     .wd-name span{font-size:clamp(11.5px,calc(var(--p)*.145),14px);line-height:1.4;color:#fff;margin-top:calc(var(--p)*.07)}
@@ -659,6 +667,46 @@
     .ios-search input::placeholder{color:rgba(255,255,255,.7)}
     .ios-search .x{border:0;background:none;color:#fff;font:inherit;font-size:16px;padding:10px 2px;cursor:pointer}
     .ios-search .none{display:none;text-align:center;font-size:15px;opacity:.85}
+    /* Notes : galerie comme dans l'app de l'iPhone */
+    .window:has(.notes) .titlebar,.notes .notes-side{display:none}
+    .window:has(.notes),.window:has(.notes) .wbody,.window:has(.notes) .ios-bar{background:#000}
+    .window:has(.notes) .ios-bar::before,.window:has(.notes) .ios-bar::after,.window:has(.notes) .ios-bar>*{background:#fff}
+    .notes{display:block;background:#000;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif}
+    .notes .ng{display:block;height:100%;overflow:auto;padding:14px 16px 120px}
+    .notes .notes-main{display:none;height:100%;padding:14px 18px 60px}
+    .notes.reading .ng,.notes.reading .ng-bar{display:none}.notes.reading .notes-main{display:block}
+    .ng-top{display:flex;justify-content:space-between}
+    .ng-rd,.ng-back{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid #333;border-radius:50%;background:#1c1c1e;color:#fff;cursor:pointer}
+    .ng-rd svg,.ng-back svg{width:22px;height:22px}
+    .ng h1{font-size:34px;font-weight:800;letter-spacing:-.02em;margin:20px 0 2px}
+    .ng-sub{font-size:15px;color:#98989f;margin:0}
+    .ng h2{font-size:21px;font-weight:700;margin:26px 0 12px}
+    .ng-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 14px}
+    .ng-it{padding:0;border:0;background:none;color:#fff;font:inherit;text-align:center;cursor:pointer;min-width:0}
+    .ng-th{display:block;position:relative;aspect-ratio:4/3;border:1px solid #3a3a3c;border-radius:10px;background:#1c1c1e;overflow:hidden;text-align:left}
+    .ng-mini{position:absolute;top:0;left:0;width:290%;padding:16px;transform:scale(.345);transform-origin:0 0;pointer-events:none}
+    .ng-pin{position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:5px;background:#2c2c2e;display:grid;place-items:center;font-size:12px}
+    .ng-it b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:15.5px;font-weight:500;line-height:1.2;margin-top:10px}
+    .ng-it small{display:block;font-size:13.5px;color:#98989f;margin-top:2px}
+    .ng.list .ng-grid{grid-template-columns:1fr;gap:0;background:#1c1c1e;border-radius:14px;padding:0 14px}
+    .ng.list .ng-th{display:none}.ng.list .ng-it{text-align:left;padding:2px 0 11px}.ng.list .ng-it+.ng-it{border-top:1px solid #38383a}
+    .ng-bar{position:absolute;left:20px;right:20px;bottom:32px;display:flex;gap:12px;z-index:2}
+    .ng-bar label{flex:1;min-width:0;display:flex;align-items:center;gap:8px;height:48px;padding:0 16px;border:1px solid #3a3a3c;border-radius:24px;background:rgba(28,28,30,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+    .ng-bar label svg{flex:0 0 20px;height:20px}
+    .ng-bar input{flex:1;min-width:0;border:0;outline:0;background:none;color:#fff;font:inherit}.ng-bar input::placeholder{color:#98989f}
+    .ng-bar .ng-rd{width:48px;height:48px;flex:0 0 48px}
+    .notes .ng-back{margin-bottom:8px}
+    .notes :is(.notes-main,.ng-mini) :is(h2,h3,p,li,b,small){color:#f2f2f4}
+    .notes :is(.notes-main,.ng-mini) .loves li{background:#1c1c1e}
+    .notes :is(.notes-main,.ng-mini) .hl{color:#1f2420;background:#fde68a;border-radius:3px}
+    .notes :is(.notes-main,.ng-mini) .hl.pink{background:#f9c9d3}.notes :is(.notes-main,.ng-mini) .hl.blue{background:#c7e3f8}
+    .notes :is(.notes-main,.ng-mini) .ticket *{color:#2a2e2a}
+    .notes .ticket .tmain{min-width:0}.notes .ticket .route{font-size:15px;flex-wrap:wrap}.notes .ticket .stub{min-width:0}.notes .ticket .stub small{font-size:9px;letter-spacing:.02em}
+    .ng-mini h2{font-size:24px;margin:0 0 8px}.ng-mini .polaroid,.ng-mini .sticker{display:none}
+    /* Plans : la carte n'apparaît qu'en touchant Morbihan ou Lannion */
+    .plans .pl-place[data-go=all],.plans:not(.show) .pl-map,.plans.show .pl-note{display:none}
+    .plans .pl-side{max-height:none}.plans:not(.show) .pl-side{flex:1;border:0}
+    .plans.show .pl-map{animation:phfade .25s ease}
     /* Dossier */
     .ios-app .ic.fold{grid-template-columns:repeat(3,calc(var(--ic)*.22));place-content:start;gap:calc(var(--ic)*.06);padding:calc(var(--ic)*.11);background:rgba(255,255,255,.22);border-radius:24%;
       backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
@@ -727,7 +775,7 @@
   @media (max-height:500px) and (max-width:960px){
     body{--sb:0px!important;--p:84px!important;--ic:54px;--cell:calc((min(100vw,760px) - 40px)/8)}
     .menubar{display:none}
-    .ios-grid{grid-template-columns:repeat(8,var(--cell))}
+    .ios-grid{grid-template-columns:repeat(8,var(--cell));grid-auto-flow:dense}
     .lk-pic,.lk-music{display:none}.ios-lock{padding-top:40px;justify-content:space-between}.lk-time{font-size:74px}
     .ios-pages{bottom:74px}.ios-pill{display:none}
     .dock-wrap{bottom:5px}.dock{width:auto;gap:24px;padding:7px 14px;border-radius:22px}.dock .dapp.ios-dock{width:46px;height:46px}
@@ -1243,7 +1291,11 @@ function build(id){
   if(id==='notes')return {title:'Notes',w:860,h:580,
     html:'<div class="notes"><nav class="notes-side"><div class="folder">Notes de Nora</div>'+
       NOTES.map(n=>'<button class="nitem" data-note="'+n.id+'"><b>'+esc(n.title)+'</b><span><em>'+esc(n.when)+'</em>'+esc(n.preview)+'</span></button>').join('')+
-      '</nav><article class="notes-main"></article></div>',
+      '</nav>'+
+      '<div class="ng"><div class="ng-top"><button class="ng-rd" data-ng="close" aria-label="Retour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4 7 12l8 8"/></svg></button><button class="ng-rd" data-ng="view" aria-label="Changer entre galerie et liste"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button></div><h1>Notes (toutes)</h1><p class="ng-sub">'+NOTES.length+' notes</p>'+
+      [['Épinglées',true],['7 jours précédents',false]].map(([t,pin])=>'<section><h2>'+t+'</h2><div class="ng-grid">'+NOTES.filter(n=>/pingl/.test(n.when)===pin).map(n=>'<button class="ng-it" data-note="'+n.id+'"><span class="ng-th" aria-hidden="true"><span class="ng-mini"></span>'+(pin?'<span class="ng-pin">📌</span>':'')+'</span><b>'+esc(n.title)+'</b><small>'+(pin?'Aujourd’hui':esc(n.when))+'</small></button>').join('')+'</div></section>').join('')+'</div>'+
+      '<div class="ng-bar"><label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m16 16 5 5"/></svg><input type="text" placeholder="Recherche" aria-label="Rechercher une note"></label><span class="ng-rd" style="cursor:default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4H7a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-5M10 14l1-3.500L19 3l2 2-7.500 8z"/></svg></span></div>'+
+      '<article class="notes-main"></article></div>',
     init(w){
       const main=$('.notes-main',w);
       const todoHtml=()=>'<h2>À faire</h2><p class="lead">La même liste que mon post-it, en version cochable.</p><ul class="checks">'+
@@ -1251,12 +1303,23 @@ function build(id){
       const show=id=>{
         const n=NOTES.find(x=>x.id===id)||NOTES[0];
         w.querySelectorAll('.nitem').forEach(b=>b.classList.toggle('on',b.dataset.note===n.id));
-        main.innerHTML='<div class="ndate">'+esc(n.when)+'</div>'+(n.html==='__TODO__'?todoHtml():n.html);
+        main.innerHTML='<button class="ng-back" aria-label="Toutes les notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4 7 12l8 8"/></svg></button><div class="ndate">'+esc(n.when)+'</div>'+(n.html==='__TODO__'?todoHtml():n.html);
         main.scrollTop=0;
       };
       w.querySelectorAll('.nitem').forEach(b=>b.onclick=()=>show(b.dataset.note));
       main.addEventListener('click',e=>{const li=e.target.closest('.checks li');if(li)li.classList.toggle('done');});
       show(NOTES[0].id);
+      /* Version téléphone : galerie, puis la note en plein écran */
+      const box=$('.notes',w),ng=$('.ng',w),plain=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+      w.querySelectorAll('.ng-it').forEach(b=>{
+        const n=NOTES.find(x=>x.id===b.dataset.note);$('.ng-mini',b).innerHTML=n.html==='__TODO__'?todoHtml():n.html;
+        b.onclick=()=>{box.classList.add('reading');show(n.id);};});
+      main.addEventListener('click',e=>{if(e.target.closest('.ng-back'))box.classList.remove('reading');});
+      $('[data-ng=close]',w).onclick=()=>close('notes');
+      $('[data-ng=view]',w).onclick=()=>ng.classList.toggle('list');
+      $('.ng-bar input',w).oninput=e=>{const q=plain(e.target.value.trim());
+        ng.querySelectorAll('.ng-it').forEach(b=>b.hidden=!plain(b.textContent).includes(q));
+        ng.querySelectorAll('section').forEach(x=>x.hidden=!x.querySelector('.ng-it:not([hidden])'));};
     }};
   if(id==='photos'){
     const ICO={lib:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
@@ -1542,7 +1605,11 @@ function build(id){
         const step=t=>{const e=Math.min(1,(t-t0)/600),q=e<.5?2*e*e:1-Math.pow(-2*e+2,2)/2;cur=from.map((f,i)=>f+(to[i]-f)*q);set(cur);if(e<1)raf=requestAnimationFrame(step);};
         raf=requestAnimationFrame(step);};
       set(cur);
-      w.querySelectorAll('.pl-place').forEach(b=>b.onclick=()=>go(b.dataset.go));
+      const box=$('.plans',w);
+      w.querySelectorAll('.pl-place').forEach(b=>b.onclick=()=>{
+        /* téléphone : retoucher la même zone referme la carte */
+        if(isMobile()&&box.classList.contains('show')&&b.classList.contains('on')){box.classList.remove('show');b.classList.remove('on');return;}
+        box.classList.add('show');go(b.dataset.go);});
       $('.pl-56',w).onclick=()=>go('56');$('.pl-zone',w).onclick=()=>go('lannion');
     }};
   if(id==='phone')return {title:'Téléphone',w:340,h:400,html:
@@ -1662,10 +1729,13 @@ function updateDock(){dock.querySelectorAll('.dapp[data-id]').forEach(b=>b.class
 /* Change l'ordre ou les pages ici. Les projets n'apparaissent que sous forme d'applications. */
 /* w:… = widget, {folder:…} = dossier, les autres = applications */
 const IOS_PAGES=[
-  ['w:about','awf','bref','trema','depliant','calendar','notes','skills',
-    {folder:'Voir +',title:'Plus de projets',apps:['artfact','cavan','novacook','rochejagu']},'w:name'],
-  ['w:days','spotify','youtube','LinkedIn','Instagram','w:note','plans','trash']
+  /* 4 applications + carré à droite, grand rectangle, puis carré à gauche + 4 applications */
+  ['awf','trema','w:about','depliant',{folder:'Voir +',title:'Plus de projets',apps:['bref','artfact','cavan','novacook','rochejagu']},
+    'w:name','w:photo','calendar','notes','skills','plans'],
+  ['w:days','spotify','youtube','LinkedIn','Instagram','w:note','trash']
 ];
+/* Widget photo : images de la galerie qui défilent (une nouvelle toutes les 5 secondes) */
+const IOS_PHOTOS=['londres','tournage','cameleon','mixeur1','suede-cathedrale','mixeur2','chat'];
 const IOS_DOCK=['phone','contact','photos','cv'];
 const IOS_NAMES={awf:'À l’West Fest',trema:'Tréma',trash:'Ne pas ouvrir',contact:'Contact'};
 /* Images nettes pour les écrans de téléphone */
@@ -1698,7 +1768,8 @@ const IOS_IMG={
   };
   const n=daysLeft();
   const WIDGETS={
-    about:{cls:'',go:'about',label:'À propos',html:'<span class="wd"><img src="'+IOS_IMG.about+'" alt="Portrait de Nora Sillé"></span>'},
+    about:{cls:'',go:'about',label:'À propos',html:'<span class="wd"><img src="'+IOS_IMG.about+'" alt="Portrait de Nora Sillé"><span class="wd-me"><i>Qui suis-je ? <em>›</em></i></span></span>'},
+    photo:{cls:'',go:'photos',label:'Photos',html:'<span class="wd wd-photo"></span>'},
     name:{cls:'wide',go:'contact',label:'Me contacter',html:'<span class="wd wd-name"><b>portfolio.</b><span>Nora Sillé · étudiante en BUT MMI à Lannion<br>Cherche un <strong>stage en communication ou graphisme</strong><br>du 4 avril au 18 juin 2027</span></span>'},
     days:{cls:'',go:'calendar',label:'Mon stage',html:'<span class="wd wd-days"><small>Stage</small><b>'+(n||'🎉')+'</b><span>'+(n?'jour'+(n>1?'s':'')+' avant le début,<br>le 4 avril 2027':'c’est parti !')+'</span></span>'},
     note:{cls:'wide tall',go:'notes',label:'Notes',html:'<span class="wd wd-note">'+$('#note h2').outerHTML+$('#note ul').outerHTML+'</span>'}
@@ -1751,6 +1822,22 @@ const IOS_IMG={
     if(pill.classList.contains('moving')){ /* toucher les points = page suivante */
       const w=scroller.clientWidth,p=Math.round(scroller.scrollLeft/w);scroller.scrollTo({left:((p+1)%IOS_PAGES.length)*w,behavior:'smooth'});return;}
     s.classList.add('on');document.body.classList.add('searching');input.focus();});
+  /* Widget photo : fondu d'une image à l'autre, chargées une par une et seulement sur téléphone */
+  const pw=$('.wd-photo',root);
+  if(pw){
+    let i=Math.floor(Math.random()*IOS_PHOTOS.length),busy=false;
+    const next=()=>{
+      if(busy||document.hidden||!isMobile()||document.body.classList.contains('app-open'))return;
+      busy=true;const im=new Image();im.alt='';
+      im.onload=()=>{pw.appendChild(im);im.offsetWidth;im.classList.add('on');
+        setTimeout(()=>{while(pw.children.length>1)pw.firstChild.remove();busy=false;},900);};
+      im.onerror=()=>{busy=false;};
+      im.src='img/'+IOS_PHOTOS[i]+'.jpg';i=(i+1)%IOS_PHOTOS.length;
+    };
+    next();
+    const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+    setInterval(()=>{if(!still||!pw.children.length)next();},5000);
+  }
   /* Écran verrouillé : une seule fois par visite. Glisser vers le haut ou toucher pour entrer. */
   let seen=false;try{seen=sessionStorage.getItem('nora-lock')==='1';}catch(e){}
   if(!seen){
