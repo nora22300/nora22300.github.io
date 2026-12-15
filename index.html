@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Nora Sillé — Portfolio</title>
 <meta property="og:url" content="https://nora22300.github.io/">
 <meta property="og:type" content="website">
@@ -529,7 +529,7 @@
   @media (pointer:coarse){.head-cursor{display:none}}
 
   /* ---------- Mobile ---------- */
-  @media (max-width:760px){
+  @media (max-width:760px),(max-height:500px) and (pointer:coarse){
     html,body,.desktop{overflow:hidden;max-width:100vw}
     .menubar{padding:0 10px;font-size:12px}
     .menubar .left,.menubar .right{gap:10px}
@@ -571,7 +571,83 @@
     .polaroid{float:none;margin:6px auto 16px;width:150px}
     .sticker{display:none}
     .dapp .ic{transform:none}
-    .dock{gap:3px;padding:6px 6px}
+    .wbody{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+    .gal .gbtn{width:42px;height:42px}
+    .about img{max-height:300px;object-fit:cover;object-position:50% 25%}
+    .window input,.window textarea,.window select{font-size:16px!important}
+    .menubar button.menu{padding:7px 6px}
+    .proj{height:auto;grid-template-rows:auto auto}
+    .pinfo{overflow:visible}
+  }
+  /* ---------- Téléphone : écran d'accueil façon iPhone (l'ordinateur n'est pas concerné) ---------- */
+  .ios,.ios-bar{display:none}
+  @media (max-width:760px),(max-height:500px) and (pointer:coarse){
+    /* Barre d'état */
+    .menubar{height:36px;padding:0 20px;background:transparent;border:0;backdrop-filter:none;-webkit-backdrop-filter:none}
+    .app-open .menubar{background:#efeeea}
+    .menubar .left{display:none}
+    .menubar .right{flex:1;gap:7px}
+    .menubar .right .clock{order:-1;margin:0 auto 0 -6px;font-size:15px;font-weight:600}
+    .menubar .right svg{display:block;width:19px;height:19px}
+    .menubar .right svg:nth-of-type(1){order:2;width:23px;height:23px}
+    .menubar .right svg:nth-of-type(3),.hint{display:none}
+    .garland{top:34px}
+    .snow{position:fixed}
+    /* Pages d'applications, on glisse de gauche à droite */
+    .desktop>.hello,.desktop>.icons{display:none}
+    .ios{display:block;position:absolute;inset:0;z-index:2}
+    .ios-pages{position:absolute;left:0;right:0;top:66px;bottom:calc(124px + env(safe-area-inset-bottom));display:flex;overflow-x:auto;overflow-y:hidden;
+      scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+    .ios-pages::-webkit-scrollbar,.ios-page::-webkit-scrollbar{display:none}
+    .ios-page{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;overflow-x:hidden;overflow-y:auto;scrollbar-width:none;padding:2px 14px 2px}
+    .ios .hello{position:static;transform:none;width:auto;white-space:normal;padding:0 4px;margin-bottom:12px}
+    .ios .hello small{font-size:15px}
+    .ios .hello h1{font-size:clamp(54px,17vw,84px)}
+    .ios .hello-tag{font-size:13.5px;line-height:1.5;margin-top:8px}
+    .ios .hello-cta{margin-top:10px;padding:11px 22px;font-size:14px}
+    .ios-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 4px;max-width:480px;margin:0 auto}
+    .ios-app{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;border:0;background:none;padding:0;font:inherit;color:inherit;text-decoration:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+    .ios-app .ic{width:60px;height:60px;border-radius:14px;overflow:hidden;display:grid;place-items:center;font-size:30px;font-weight:700;color:#fff;box-shadow:0 2px 7px rgba(0,0,0,.16);transition:filter .12s,transform .12s}
+    .ios-app:active .ic{filter:brightness(.75);transform:scale(.94)}
+    .ios-app:focus-visible{outline:2px solid var(--folder-dark);outline-offset:3px;border-radius:12px}
+    .ios-app .ic img{width:100%;height:100%;object-fit:cover}
+    .ios-app .ic>svg{width:58%;height:58%}
+    .ios-app .nm{max-width:100%;font-size:11.5px;font-weight:500;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .ios .note{display:block;position:relative;left:auto;top:auto;width:auto;max-width:340px;margin:12px auto 26px;cursor:default;font-size:13.5px}
+    .ios-dots{position:absolute;left:0;right:0;bottom:calc(98px + env(safe-area-inset-bottom));display:flex;justify-content:center}
+    .ios-dots button{border:0;background:none;padding:8px 5px;cursor:pointer}
+    .ios-dots i{display:block;width:8px;height:8px;border-radius:50%;background:rgba(31,36,32,.22);transition:background .2s}
+    .ios-dots .on i{background:rgba(31,36,32,.75)}
+    /* Dock : 4 applications, aucun projet */
+    .dock-wrap{bottom:calc(8px + env(safe-area-inset-bottom));padding:0 10px}
+    .dock{width:100%;max-width:480px;justify-content:space-around;gap:0;padding:12px 8px;border-radius:28px}
+    .dock::before{display:none}
+    .dock .dapp{display:none;width:60px;height:60px}
+    .dock .dapp.ios-dock{display:block}
+    .dapp[data-id=phone]{order:1}.dapp[data-id=contact]{order:2}.dapp[data-id=photos]{order:3}.dapp[data-id=cv]{order:4}
+    .dapp .tip,.dapp::after{display:none}
+    .app-open .dock-wrap{display:none}
+    /* Fenêtres : de vraies applications en plein écran */
+    .window,.window.maxed{left:0!important;right:0;top:36px!important;bottom:0;width:auto!important;height:auto!important;min-width:0;min-height:0;border:0;border-radius:0;box-shadow:none}
+    .titlebar{position:relative;height:44px;flex-basis:44px;padding:0;cursor:default}
+    .lights{position:absolute;left:4px;top:0;bottom:0;z-index:1}
+    .lights .min,.lights .max{display:none}
+    .lights .close,.window:not(.active) .lights .close{display:flex;align-items:center;width:auto;height:44px;padding:0 12px;border-radius:0;background:none!important;color:transparent;font-size:0}
+    .lights .close::before{content:"‹";font-size:30px;line-height:1;color:#b8405f;margin:-5px 5px 0 0}
+    .lights .close::after{content:"Retour";font-size:16px;color:#b8405f}
+    .titlebar .wtitle{position:absolute;left:92px;right:92px;top:0;line-height:44px;margin:0;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .ios-bar{display:block;flex:0 0 auto;width:100%;border:0;background:#fff;padding:10px 0 calc(8px + env(safe-area-inset-bottom));cursor:pointer}
+    .ios-bar::before{content:"";display:block;width:134px;height:5px;border-radius:9px;background:#1f2420;margin:0 auto}
+  }
+  @media (max-width:350px){.ios-app .ic,.dock .dapp.ios-dock{width:54px;height:54px}.ios-app .nm{font-size:10.5px}}
+  @media (max-width:760px) and (min-height:730px){.ios-page{padding-top:16px}.ios .hello{margin-bottom:28px}.ios-grid{gap:20px 4px}}
+  /* Téléphone en paysage */
+  @media (max-height:500px) and (max-width:960px){
+    .ios-pages{bottom:88px}.ios-dots{bottom:66px}
+    .ios .hello small,.ios .hello-cta{display:none}.ios .hello h1{font-size:46px}.ios .hello-tag{margin-top:4px}
+    .ios-grid{grid-template-columns:repeat(8,minmax(0,1fr));max-width:720px}
+    .dock-wrap{bottom:5px}.dock{width:auto;gap:22px;padding:6px 14px;border-radius:20px}.dock .dapp.ios-dock{width:46px;height:46px}
+    .gal{height:220px;min-height:220px}
   }
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
   /* Plans */
@@ -651,6 +727,9 @@
 
   <!-- Icônes -->
   <div class="icons" id="icons"></div>
+
+  <!-- Téléphone : écran d'accueil façon iPhone (rempli en JS) -->
+  <div class="ios" id="ios"></div>
 </div>
 
 <!-- Dock -->
@@ -855,7 +934,7 @@ const ICONS = [
 
 const $ = (s,el=document)=>el.querySelector(s);
 const esc = s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const isMobile = ()=>matchMedia('(max-width:760px)').matches;
+const isMobile = ()=>matchMedia('(max-width:760px),(max-height:500px) and (pointer:coarse)').matches;
 
 /* ---------- Horloge ---------- */
 const clock=$('#clock');
@@ -949,7 +1028,7 @@ ICONS.forEach(ic=>{
   const b=document.createElement('button');
   b.className='icon';b.dataset.id=ic.id;
   b.style.left=ic.x+'%';b.style.top=ic.y+'%';
-  b.innerHTML=GLYPH[ic.kind]+'<span class="label">'+esc(ic.label)+'</span>';
+  b.innerHTML=GLYPH[ic.kind]+'<span class="label">'+esc(ic.label).replace('_','_<wbr>')+'</span>';
   iconsEl.appendChild(b);
   makeDraggable(b,b,{onClick:()=>{selectIcon(b);open(ic.id);}});
 });
@@ -1001,12 +1080,13 @@ function open(id){
   w.style.left=Math.max(8,(innerWidth-W)/2+cascade*26-40)+'px';
   w.style.top=Math.max(38,(innerHeight-90-H)/2+cascade*22)+'px';
   cascade=(cascade+1)%5;
-  w.innerHTML='<div class="titlebar"><div class="lights"><button class="close" aria-label="Fermer">×</button><button class="min" aria-label="Réduire">−</button><button class="max" aria-label="Agrandir">+</button></div><div class="wtitle">'+esc(def.title)+'</div></div><div class="wbody"></div>';
+  w.innerHTML='<div class="titlebar"><div class="lights"><button class="close" aria-label="Fermer">×</button><button class="min" aria-label="Réduire">−</button><button class="max" aria-label="Agrandir">+</button></div><div class="wtitle">'+esc(def.title)+'</div></div><div class="wbody"></div><button class="ios-bar" aria-label="Revenir à l’accueil"></button>';
   $('.wbody',w).innerHTML=def.html;
   document.body.appendChild(w);wins[id]=w;
   makeDraggable(w,$('.titlebar',w),{});
   w.addEventListener('pointerdown',()=>focus(w));
   $('.close',w).onclick=()=>close(id);
+  $('.ios-bar',w).onclick=()=>Object.keys(wins).forEach(close);
   $('.min',w).onclick=()=>{w.style.display='none';};
   $('.max',w).onclick=()=>w.classList.toggle('maxed');
   $('.titlebar',w).addEventListener('dblclick',()=>w.classList.toggle('maxed'));
@@ -1491,7 +1571,40 @@ DOCK.forEach(d=>{
   });
   dock.appendChild(b);
 });
-function updateDock(){dock.querySelectorAll('.dapp[data-id]').forEach(b=>b.classList.toggle('running',!!wins[b.dataset.id]));}
+function updateDock(){dock.querySelectorAll('.dapp[data-id]').forEach(b=>b.classList.toggle('running',!!wins[b.dataset.id]));
+  document.body.classList.toggle('app-open',Object.keys(wins).length>0);}
+
+/* ---------- Téléphone : écran d'accueil façon iPhone ---------- */
+/* Change l'ordre ou les pages ici. Les projets n'apparaissent que sous forme d'applications. */
+const IOS_PAGES=[
+  ['awf','artfact','bref','cavan','novacook','trema','rochejagu','depliant','about','skills','notes','calendar'],
+  ['spotify','plans','youtube','LinkedIn','Instagram','trash']
+];
+const IOS_DOCK=['phone','contact','photos','cv'];
+const IOS_NAMES={trema:'Tréma',trash:'Ne pas ouvrir'};
+(()=>{
+  const root=$('#ios'),find=k=>DOCK.find(d=>d.id===k||(d.href&&d.label===k));
+  IOS_DOCK.forEach(k=>{const b=dock.querySelector('.dapp[data-id="'+k+'"]');if(b)b.classList.add('ios-dock');});
+  root.innerHTML='<div class="ios-pages">'+IOS_PAGES.map(()=>'<div class="ios-page"><div class="ios-grid"></div></div>').join('')+'</div>'+
+    '<div class="ios-dots">'+IOS_PAGES.map((_,i)=>'<button aria-label="Page '+(i+1)+'"><i></i></button>').join('')+'</div>';
+  const scroller=$('.ios-pages',root),pages=[...root.querySelectorAll('.ios-page')],dots=[...root.querySelectorAll('.ios-dots button')];
+  IOS_PAGES.forEach((ids,pi)=>ids.forEach(k=>{
+    const d=find(k);if(!d)return;
+    const a=document.createElement(d.href?'a':'button'),name=IOS_NAMES[k]||d.label;
+    a.className='ios-app';
+    if(d.href){a.href=d.href;a.target='_blank';a.rel='noopener';}else a.addEventListener('click',()=>open(d.id));
+    /* identifiants SVG renommés pour ne pas entrer en conflit avec ceux du Dock */
+    const ic=d.ic.replace(/\bid="([^"]+)"/g,'id="ios-$1"').replace(/url\(#/g,'url(#ios-').replace(/href="#/g,'href="#ios-');
+    a.innerHTML='<span class="ic" style="background:'+(d.bg||'#ddd')+'">'+ic+'</span><span class="nm">'+esc(name)+'</span>';
+    $('.ios-grid',pages[pi]).appendChild(a);
+  }));
+  const hello=$('#desktop>.hello').cloneNode(true);pages[0].prepend(hello);
+  $('[data-open]',hello).addEventListener('click',()=>open('contact'));
+  const note=$('#note').cloneNode(true);note.removeAttribute('id');note.removeAttribute('style');pages[1].prepend(note);
+  const sync=()=>{const n=Math.round(scroller.scrollLeft/(scroller.clientWidth||1));dots.forEach((b,i)=>b.classList.toggle('on',i===n));};
+  scroller.addEventListener('scroll',sync,{passive:true});addEventListener('resize',sync);sync();
+  dots.forEach((b,i)=>b.addEventListener('click',()=>scroller.scrollTo({left:i*scroller.clientWidth,behavior:'smooth'})));
+})();
 
 /* Effet loupe du Dock */
 /* Les icônes gardent leur place : seul leur dessin grossit (transform), donc rien ne bouge sous la souris. */
