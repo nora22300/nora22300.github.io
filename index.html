@@ -658,13 +658,11 @@
     .wd-note ul{list-style:none;margin:0;padding:0;font-size:clamp(12px,calc(var(--p)*.145),14px);line-height:1.5}
     .wd-note li.done{text-decoration:line-through;opacity:.6}
     .wd-note li::before{content:"– "}
-    /* Bouton Recherche, remplacé par les points pendant qu'on change de page */
+    /* Points de page */
     .ios-pill{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--ic) + 42px);height:29px;min-width:102px;padding:0 13px;border-radius:99px;border:.5px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);
       backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff;font:500 13px -apple-system,BlinkMacSystemFont,"Inter",sans-serif;display:flex;align-items:center;justify-content:center;cursor:pointer}
     .ios-pill::after{content:"";position:absolute;inset:-8px}
-    .ios-pill .t{display:flex;align-items:center;gap:5px}.ios-pill .t svg{width:12px;height:12px}
-    .ios-pill .d{display:none;gap:8px}.ios-pill .d i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.4)}.ios-pill .d i.on{background:#fff}
-    .ios-pill.moving .t{display:none}.ios-pill.moving .d{display:flex}
+    .ios-pill .d{display:flex;gap:8px}.ios-pill .d i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.4)}.ios-pill .d i.on{background:#fff}
     /* Recherche */
     .ios-search{position:fixed;inset:0;z-index:4500;display:none;flex-direction:column;padding:calc(var(--sb) + 14px) 16px 20px;background:rgba(48,44,52,.6);backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);overflow-y:auto}
     .ios-search.on{display:flex;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif}
@@ -724,6 +722,28 @@
     .ios-folder.on{display:flex;animation:phfade .18s ease}
     .ios-folder h2{margin:0;font-size:28px;font-weight:600;text-shadow:0 1px 4px rgba(0,0,0,.25)}
     .ios-folder .pan{--ic:66px;--p:100px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px 6px;width:min(100%,330px);min-height:min(290px,60vh);align-content:start;padding:28px 16px;border-radius:40px;background:rgba(255,255,255,.2);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);animation:pop .22s cubic-bezier(.2,.9,.3,1.1)}
+    /* Bibliothèque d'apps : dernière page, mes applications rangées par catégories */
+    .ios-page.lib{--ic:calc((min(100vw,460px) - 66px)*.195);display:flex;flex-direction:column;align-items:center;overflow:hidden;padding:6px 0 0}
+    .lib-bar{flex:none;width:calc(min(100vw,460px) - 48px);height:46px;border:.5px solid rgba(255,255,255,.4);border-radius:99px;background:rgba(255,255,255,.18);color:#fff;font:500 18px -apple-system,BlinkMacSystemFont,"Inter",sans-serif;display:flex;align-items:center;justify-content:center;gap:9px;cursor:pointer}
+    .lib-bar svg{width:19px;height:19px}
+    .lib-list{flex:1;min-height:0;width:min(100vw,460px);overflow-y:auto;scrollbar-width:none;display:grid;grid-template-columns:1fr 1fr;gap:16px 18px;align-content:start;padding:22px 24px calc(76px + env(safe-area-inset-bottom));box-sizing:border-box;
+      -webkit-mask:linear-gradient(transparent,#000 18px);mask:linear-gradient(transparent,#000 18px)}
+    .lib-list::-webkit-scrollbar{display:none}
+    .lib-cat{min-width:0;text-align:center}
+    .lib-box{display:grid;grid-template-columns:repeat(2,var(--ic));grid-template-rows:repeat(2,var(--ic));place-content:space-evenly;aspect-ratio:1;border-radius:30px;background:rgba(255,255,255,.2);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.45);cursor:pointer}
+    .lib-box .ios-app{width:var(--ic);height:var(--ic)}
+    .lib-more{display:grid;grid-template-columns:1fr 1fr;gap:12%;place-content:start;width:var(--ic);height:var(--ic);padding:4%;box-sizing:border-box;border:0;background:none;color:#fff;cursor:pointer}
+    .lib-more .mini{display:grid;place-items:center;aspect-ratio:1;border-radius:24%;overflow:hidden}
+    .lib-more .mini img{width:100%;height:100%;object-fit:cover}.lib-more .mini svg{width:62%;height:62%}
+    .lib-cat h3{margin:7px 0 0;font-size:13px;font-weight:500;text-shadow:0 1px 3px rgba(0,0,0,.35)}
+    .dock-wrap{transition:opacity .2s}
+    .lib-on .dock-wrap{opacity:0;pointer-events:none;visibility:hidden}
+    .lib-on .ios-pages{bottom:0}
+    .lib-on .ios-pill{bottom:calc(14px + env(safe-area-inset-bottom))}
+    /* Recherche depuis la bibliothèque : liste de A à Z */
+    .ios-search.list .ios-grid{--ic:46px;display:flex;flex-direction:column;align-items:stretch}
+    .ios-search.list .ios-app{order:var(--o);flex:none;flex-direction:row;gap:14px;padding:8px 4px;border-bottom:.5px solid rgba(255,255,255,.22);text-align:left}
+    .ios-search.list .nm{font-size:17px;max-width:none}.ios-search.list .bdg{display:none}
     /* Écran verrouillé */
     .ios-lock{position:fixed;inset:0;z-index:4800;display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.8vh,18px);padding:calc(var(--sb) + 30px) 16px 12px;color:#fff;text-align:center;cursor:pointer;touch-action:none;overflow:hidden;
       font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif;transition:transform .42s cubic-bezier(.3,.8,.3,1),opacity .42s;
@@ -1797,6 +1817,17 @@ const IOS_PAGES=[
 ];
 /* Widget photo : images de la galerie qui défilent (une nouvelle toutes les 5 secondes) */
 const IOS_PHOTOS=['londres','tournage','cameleon','mixeur1','suede-cathedrale','mixeur2','chat'];
+/* Bibliothèque d'apps : je range mes applications par catégories (3 grandes icônes, puis les autres en petit) */
+const IOS_LIB=[
+  ['Suggestions',['about','depliant','awf','cv']],
+  ['Réseaux sociaux',['Instagram','LinkedIn','youtube']],
+  ['Communication',['trema','awf','cavan']],
+  ['Audiovisuel',['novacook','bref','artfact']],
+  ['Graphisme',['depliant','rochejagu']],
+  ['Me contacter',['contact','phone','cv','about']],
+  ['Divertissement',['spotify','photos']],
+  ['Utilitaires',['notes','calendar','plans','skills','trash']]
+];
 const IOS_DOCK=['phone','contact','photos','cv'];
 const IOS_NAMES={awf:'À l’West Fest',trema:'Tréma',trash:'Ne pas ouvrir',contact:'Contact'};
 /* Images nettes pour les écrans de téléphone */
@@ -1835,24 +1866,38 @@ const IOS_IMG={
     days:{cls:'',go:'calendar',label:'Mon stage',html:'<span class="wd wd-days"><small>Stage</small><b>'+(n||'🎉')+'</b><span>'+(n?'jour'+(n>1?'s':'')+' avant le début,<br>le 4 avril 2027':'c’est parti !')+'</span></span>'},
     note:{cls:'wide tall',go:'notes',label:'Notes',html:'<span class="wd wd-note">'+$('#note h2').outerHTML+$('#note ul').outerHTML+'</span>'}
   };
-  root.innerHTML='<div class="ios-pages">'+IOS_PAGES.map(()=>'<div class="ios-page"><div class="ios-grid"></div></div>').join('')+'</div>'+
-    '<button class="ios-pill" aria-label="Page suivante ou recherche"><span class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m21 21-6-6"/></svg>Recherche</span><span class="d">'+IOS_PAGES.map(()=>'<i></i>').join('')+'</span></button>';
+  root.innerHTML='<div class="ios-pages">'+IOS_PAGES.map(()=>'<div class="ios-page"><div class="ios-grid"></div></div>').join('')+
+    '<div class="ios-page lib"><button class="lib-bar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m21 21-6-6"/></svg>Bibliothèque d’apps</button><div class="lib-list"></div></div></div>'+
+    '<button class="ios-pill" aria-label="Page suivante"><span class="d">'+'<i></i>'.repeat(IOS_PAGES.length+1)+'</span></button>';
   const scroller=$('.ios-pages',root),grids=[...root.querySelectorAll('.ios-grid')],pill=$('.ios-pill',root),dots=[...pill.querySelectorAll('.d i')];
   /* Dossier : miniatures sur l'écran d'accueil, panneau agrandi quand on le touche */
-  const folderEl=f=>{
-    const b=document.createElement('button');b.className='ios-app';b.setAttribute('aria-label',f.folder+' : '+f.title);
+  const panel=f=>{
     const o=document.createElement('div');o.className='ios-folder';o.setAttribute('role','dialog');o.setAttribute('aria-label',f.title);
     o.innerHTML='<h2>'+esc(f.title)+'</h2><div class="pan"></div>';document.body.appendChild(o);
     const shut=()=>{o.classList.remove('on');document.body.classList.remove('searching');};
-    const ic=document.createElement('span');ic.className='ic fold';
-    f.apps.forEach(k=>{const a=appEl(k,shut);if(!a)return;$('.pan',o).appendChild(a);
-      const m=$('.ic',a).cloneNode(true);m.className='mini';ic.appendChild(m);});
-    b.appendChild(ic);b.insertAdjacentHTML('beforeend','<span class="nm">'+esc(f.folder)+'</span>');
-    b.addEventListener('click',()=>{o.classList.add('on');document.body.classList.add('searching');const a=$('.ios-app',o);if(a)a.focus({preventScroll:true});});
+    const minis=f.apps.map(k=>{const a=appEl(k,shut);if(!a)return null;$('.pan',o).appendChild(a);
+      const m=$('.ic',a).cloneNode(true);m.className='mini';return m;}).filter(Boolean);
     o.addEventListener('click',e=>{if(!e.target.closest('.ios-app'))shut();});
     addEventListener('keydown',e=>{if(e.key==='Escape'&&o.classList.contains('on'))shut();});
+    return {minis,show:()=>{o.classList.add('on');document.body.classList.add('searching');const a=$('.ios-app',o);if(a)a.focus({preventScroll:true});}};
+  };
+  const folderEl=f=>{
+    const b=document.createElement('button');b.className='ios-app';b.setAttribute('aria-label',f.folder+' : '+f.title);
+    const {minis,show}=panel(f),ic=document.createElement('span');ic.className='ic fold';ic.append(...minis);
+    b.appendChild(ic);b.insertAdjacentHTML('beforeend','<span class="nm">'+esc(f.folder)+'</span>');
+    b.addEventListener('click',show);
     return b;
   };
+  /* Bibliothèque : toucher une grande icône ouvre l'app, toucher le reste ouvre la catégorie */
+  IOS_LIB.forEach(([title,apps])=>{
+    const c=document.createElement('section'),{minis,show}=panel({title,apps}),big=apps.length>4?3:4;
+    c.className='lib-cat';c.innerHTML='<div class="lib-box"></div><h3>'+esc(title)+'</h3>';
+    const box=$('.lib-box',c);
+    apps.slice(0,big).forEach(k=>{const a=appEl(k);if(!a)return;a.setAttribute('aria-label',a.dataset.name);a.querySelectorAll('.nm,.bdg').forEach(x=>x.remove());box.appendChild(a);});
+    if(apps.length>big){const m=document.createElement('button');m.className='lib-more';m.setAttribute('aria-label','Tout voir : '+title);m.append(...minis.slice(big,big+4));box.appendChild(m);}
+    c.addEventListener('click',e=>{if(!e.target.closest('.ios-app'))show();});
+    $('.lib-list',root).appendChild(c);
+  });
   IOS_PAGES.forEach((ids,pi)=>ids.forEach(k=>{
     let el;
     if(k.folder)el=folderEl(k);
@@ -1862,11 +1907,10 @@ const IOS_IMG={
     }else el=appEl(k);
     if(el)grids[pi].appendChild(el);
   }));
-  /* Points de page : ils restent tant qu'on n'a pas tourné la page une fois, puis 5 s après chaque glissement */
-  let t,turned=false;const moving=()=>{
+  /* Points de page : toujours visibles, les toucher passe à la page suivante */
+  const moving=()=>{
     const p=Math.round(scroller.scrollLeft/(scroller.clientWidth||1));dots.forEach((b,i)=>b.classList.toggle('on',i===p));
-    if(p>0)turned=true;
-    pill.classList.add('moving');clearTimeout(t);if(turned)t=setTimeout(()=>pill.classList.remove('moving'),5000);};
+    document.body.classList.toggle('lib-on',p===IOS_PAGES.length);};
   scroller.addEventListener('scroll',moving,{passive:true});moving();
   /* Recherche */
   const s=document.createElement('div');s.className='ios-search';s.setAttribute('role','dialog');s.setAttribute('aria-label','Recherche');
@@ -1874,15 +1918,18 @@ const IOS_IMG={
   document.body.appendChild(s);
   const input=$('input',s),norm=v=>v.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/’/g,"'").toLowerCase();
   const shut=()=>{s.classList.remove('on');document.body.classList.remove('searching');input.value='';filter();input.blur();};
-  const all=['about',...IOS_PAGES.flat().flatMap(k=>k.folder?k.apps:k).filter(k=>!k.startsWith('w:')),...IOS_DOCK].map(k=>appEl(k,shut)).filter(Boolean);
+  const all=['about',...IOS_PAGES.flat().flatMap(k=>k.folder?k.apps:k).filter(k=>!k.startsWith('w:')),...IOS_DOCK].map(k=>{const a=appEl(k,shut);
+    /* on peut aussi chercher une catégorie : « réseaux », « graphisme »… */
+    if(a)a.dataset.find=norm([a.dataset.name,...IOS_LIB.slice(1).filter(c=>c[1].includes(k)).map(c=>c[0])].join(' '));return a;}).filter(Boolean);
   all.forEach(a=>$('.ios-grid',s).appendChild(a));
-  const filter=()=>{const q=norm(input.value.trim());let c=0;all.forEach(a=>{const ok=norm(a.dataset.name).includes(q);a.style.display=ok?'':'none';if(ok)c++;});$('.none',s).style.display=c?'none':'block';};
+  [...all].sort((a,b)=>a.dataset.name.localeCompare(b.dataset.name,'fr')).forEach((a,i)=>a.style.setProperty('--o',i));
+  const search=()=>{s.classList.add('on','list');document.body.classList.add('searching');input.focus();};
+  $('.lib-bar',root).addEventListener('click',search);
+  const filter=()=>{const q=norm(input.value.trim());let c=0;all.forEach(a=>{const ok=a.dataset.find.includes(q);a.style.display=ok?'':'none';if(ok)c++;});$('.none',s).style.display=c?'none':'block';};
   input.addEventListener('input',filter);$('.x',s).addEventListener('click',shut);
-  s.addEventListener('keydown',e=>{if(e.key==='Escape')shut();if(e.key==='Enter'){const a=all.find(x=>x.style.display!=='none');if(a)a.click();}});
+  s.addEventListener('keydown',e=>{if(e.key==='Escape')shut();if(e.key==='Enter'){let v=all.filter(x=>x.style.display!=='none');if(s.classList.contains('list'))v.sort((a,b)=>a.style.getPropertyValue('--o')-b.style.getPropertyValue('--o'));if(v[0])v[0].click();}});
   pill.addEventListener('click',()=>{
-    if(pill.classList.contains('moving')){ /* toucher les points = page suivante */
-      const w=scroller.clientWidth,p=Math.round(scroller.scrollLeft/w);scroller.scrollTo({left:((p+1)%IOS_PAGES.length)*w,behavior:'smooth'});return;}
-    s.classList.add('on');document.body.classList.add('searching');input.focus();});
+    const w=scroller.clientWidth,p=Math.round(scroller.scrollLeft/w);scroller.scrollTo({left:((p+1)%(IOS_PAGES.length+1))*w,behavior:'smooth'});});
   /* Widget photo : fondu d'une image à l'autre, chargées une par une et seulement sur téléphone */
   const pw=$('.wd-photo',root);
   if(pw){
